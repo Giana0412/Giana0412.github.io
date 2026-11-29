@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=4">
   <script>
     try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
   </script>
@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=4"></script>
   <script>
   {
     const root = document.documentElement;
@@ -45,7 +45,7 @@
       nav: [["work", t("Work", "작업")], ["principles", t("How I work", "일하는 방식")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
       lang: t("KR", "EN"),
       hiTail: t(", I'm Giana.", ", 김규형입니다."),
-      head: t("I turn repetitive work into AI agents and automation — <em>and make sure every number can be checked.</em>",
+      head: t("I turn repetitive work into AI agents and automation, <em>and make sure every number can be checked.</em>",
               "반복되는 일을 AI 에이전트와 자동화로 바꿉니다. <em>숫자는 언제나 확인할 수 있게.</em>"),
       sub: t("Information Systems at HKUST, graduating 2027. Mostly finance and operations. I usually join as the planner and end up wiring, testing and shipping the thing.",
              "HKUST 정보시스템 전공, 2027년 졸업 예정. 주로 금융과 운영 분야입니다. 보통 기획으로 들어가서, 연결하고 검증하고 배포하는 데까지 맡게 됩니다."),
@@ -57,14 +57,14 @@
       prinSub: t("Four habits that show up in almost everything below. Each comes with the work it came from.", "아래 작업 거의 모두에 나타나는 네 가지 습관. 각각 어디서 나왔는지 함께 적었습니다."),
       expH: t("Experience", "경력"),
       aboutH: t("About", "소개"),
-      aboutP: t("I grew up moving — Jeju, a lakeside town near Geneva, Qingdao, Paris, then Hong Kong — and work in Korean, English and French. In most teams I'm the one who writes things down: notices, specs, decision logs. In 2026 I took a semester off to build: an 829-hour financial data bootcamp in Seoul, then an internship where my agent pipeline ran in production.",
+      aboutP: t("I grew up moving between Jeju, a lakeside town near Geneva, Qingdao, Paris and Hong Kong, and I work in Korean, English and French. In most teams I'm the one who writes things down: notices, specs, decision logs. In 2026 I took a semester off to build: an 829-hour financial data bootcamp in Seoul, then an internship where my agent pipeline ran in production.",
                 "옮겨 다니며 자랐습니다. 제주, 제네바 호숫가의 작은 마을, 칭다오, 파리, 그리고 홍콩. 한국어·영어·프랑스어로 일합니다. 어느 팀에서든 대개 적어 두는 사람입니다. 공지, 명세, 결정 기록. 2026년에는 만들어 보려고 한 학기를 쉬었고, 서울에서 829시간 금융 데이터 부트캠프를 마친 뒤 제 에이전트 파이프라인이 프로덕션에서 돈 인턴십을 했습니다."),
       routeH: t("Route", "지나온 길"),
       eduH: t("Education", "학력"),
       skillsH: t("Toolkit", "도구"),
       langsH: t("Languages", "언어"),
-      contactH: t("Say <em>hello</em>.", "<em>안녕</em>, 하고 말 걸어 주세요."),
-      contactP: t("Open to roles in AI automation, product and data. Email is the fastest way to reach me.", "AI 자동화, 기획, 데이터 분야의 기회에 열려 있습니다. 이메일이 가장 빠릅니다."),
+      contactH: t("Get in touch.", "연락하기"),
+      contactP: t("I'm looking for roles in AI automation, product and data. Email is the quickest way to reach me.", "AI 자동화, 기획, 데이터 쪽 자리를 찾고 있습니다. 이메일로 연락 주시면 가장 빨리 답합니다."),
       period: t("Period", "기간"), ctx: t("Context", "맥락"), place: t("Place", "장소"),
       prevf: t("← Previous", "← 이전"), nextf: t("Next →", "다음 →"), close: t("Close", "닫기"),
       next: t("next", "다음"), top: t("Back to top ↑", "맨 위로 ↑")
@@ -101,12 +101,12 @@
         ["aurora", t("63 golden tests; source files pinned by hash", "골든 테스트 63개, 원본은 해시로 고정")],
         ["mirae", t("Rebuilt a teammate's branch from scratch before submitting", "제출 전 팀원 브랜치를 처음부터 다시 빌드")]]],
       [t("Report it as it is.", "있는 그대로 보고한다."),
-       t("When a result is weaker than hoped, I say so — and fix the method.", "결과가 기대보다 약하면 그렇다고 말하고, 방법을 고칩니다."),
+       t("When a result is weaker than hoped, I say so and fix the method.", "결과가 기대보다 약하면 그렇다고 말하고, 방법을 고칩니다."),
        [["wiki", t("Reported the rules changed judgment only on company-specific questions", "규칙은 회사 고유 문항에서만 차이를 냈다고 보고")],
         ["quant", t("Withdrew a parameter choice when 12 samples swung", "12회 표본이 흔들리자 파라미터 근거를 철회")],
         ["alphaprobe", t("Flagged look-ahead bias and added a date cut-off", "look-ahead bias를 찾아 날짜 컷오프 추가")]]],
       [t("Leave a system behind.", "떠난 뒤에도 돌아가게 남긴다."),
-       t("Wikis, decision logs, hand-over documents — so the work keeps running without me.", "위키, 결정 기록, 인계 문서. 제가 없어도 일이 계속 돌아가도록."),
+       t("Wikis, decision logs and hand-over documents, so the work keeps running without me.", "위키, 결정 기록, 인계 문서. 제가 없어도 일이 계속 돌아가도록."),
        [["wiki", t("Proposed and prototyped an LLM-maintained team wiki", "LLM이 유지하는 팀 위키를 제안하고 프로토타입")],
         ["pipeline", t("Wrote the operations hand-over document", "운영 인계 문서 작성")],
         ["bloomberg", t("Turned team decisions into screener rules and a decision log", "팀 결정을 스크리너 규칙과 결정 로그로")]]]
@@ -174,7 +174,7 @@
         <ol class="prin">${PRIN.map(([h, p, ev], i) => `<li class="rv">
           <span class="pn">${["i", "ii", "iii", "iv"][i]}.</span>
           <div><h3>${tx(h)}</h3><p>${tx(p)}</p>
-          <ul class="ev">${ev.map(([id, s]) => `<li><button type="button" data-open="${id}"><b>${tx(byId(id).f.title)}</b> — ${tx(s)}</button></li>`).join("")}</ul></div>
+          <ul class="ev">${ev.map(([id, s]) => `<li><button type="button" data-open="${id}"><b>${tx(byId(id).f.title)}</b>${tx(s)}</button></li>`).join("")}</ul></div>
         </li>`).join("")}</ol>
       </section>
 
