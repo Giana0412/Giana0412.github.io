@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gyuhyeong Kim — Portfolio</title>
-  <meta name="description" content="Gyuhyeong (Giana) Kim, Information Systems at HKUST. I build AI agents and automation for finance and operations, with numbers that can be checked.">
+  <title>Gyuhyeong Kim</title>
+  <meta name="description" content="Gyuhyeong (Giana) Kim, Information Systems at HKUST. I turn repetitive work into AI agents and automation, and make sure every number can be checked.">
+  <meta name="theme-color" content="#f3f0e8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="site.css">
   <script>
     try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
@@ -18,11 +20,12 @@
   <header class="top">
     <a class="name" href="#top" id="nm"></a>
     <nav class="nav" id="nav" aria-label="Sections"></nav>
-    <button class="chip" id="lang-toggle" type="button"></button>
+    <button class="lang" id="lang-toggle" type="button"></button>
   </header>
 
   <main id="main"></main>
 
+  <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
   <script src="data.js"></script>
@@ -39,106 +42,101 @@
     const UI = {
       name: t("Gyuhyeong Kim", "김규형"),
       skip: t("Skip to work", "작업으로 건너뛰기"),
-      nav: [["work", t("Work", "작업")], ["experience", t("Experience", "경력")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
-      lang: t("한국어", "English"),
-      eyebrow: t("AI automation · Finance & operations", "AI 자동화 · 금융과 운영"),
-      lede: t("I build AI agents and automation that take repetitive work off people's hands, mostly in finance and operations, and I make sure the numbers can be checked.", "반복되는 일을 AI 에이전트와 자동화로 바꾸는 일을 합니다. 주로 금융과 운영 분야이고, 숫자는 언제나 확인할 수 있게 만듭니다."),
-      status: t("Incoming Co-op · Manulife, Digital Platforms · Jan 2027", "Manulife Digital Platforms 코업 예정 · 2027.01"),
-      facts: t("BBA Information Systems, HKUST · graduating Dec 2027", "HKUST 경영학부 정보시스템 전공 · 2027년 12월 졸업 예정"),
-      seeWork: t("See selected work ↓", "대표 작업 보기 ↓"),
+      nav: [["work", t("Work", "작업")], ["principles", t("How I work", "일하는 방식")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
+      lang: t("KR", "EN"),
+      hiTail: t(", I'm Giana.", ", 김규형입니다."),
+      head: t("I turn repetitive work into AI agents and automation — <em>and make sure every number can be checked.</em>",
+              "반복되는 일을 AI 에이전트와 자동화로 바꿉니다. <em>숫자는 언제나 확인할 수 있게.</em>"),
+      sub: t("Information Systems at HKUST, graduating 2027. Mostly finance and operations. I usually join as the planner and end up wiring, testing and shipping the thing.",
+             "HKUST 정보시스템 전공, 2027년 졸업 예정. 주로 금융과 운영 분야입니다. 보통 기획으로 들어가서, 연결하고 검증하고 배포하는 데까지 맡게 됩니다."),
+      now: t("Now", "지금"), nowV: t("Incoming Co-op, Manulife Digital Platforms — Jan 2027", "Manulife Digital Platforms 코업 예정 — 2027년 1월"),
+      local: t("Hong Kong", "홍콩"),
       workH: t("Selected work", "대표 작업"),
-      workSub: t("Agents and pipelines I designed, built or led, from contests to production.", "공모전부터 프로덕션까지, 제가 설계하고 만들고 이끈 에이전트와 파이프라인."),
-      moreH: t("Also built", "그 밖에 만든 것"),
+      moreH: t("Smaller things", "작은 작업"),
+      prinH: t("How I work", "일하는 방식"),
+      prinSub: t("Four habits that show up in almost everything below. Each comes with the work it came from.", "아래 작업 거의 모두에 나타나는 네 가지 습관. 각각 어디서 나왔는지 함께 적었습니다."),
       expH: t("Experience", "경력"),
       aboutH: t("About", "소개"),
-      aboutP: t("I grew up moving — Jeju, Switzerland, Qingdao, Paris, then Hong Kong — and work in Korean, English and French. I study Information Systems at HKUST. I took a semester off to build: an 829-hour financial data bootcamp in Seoul, then an internship where my agent pipeline ran in production.", "제주, 스위스, 칭다오, 파리, 그리고 홍콩. 옮겨 다니며 자랐고 한국어·영어·프랑스어로 일합니다. HKUST에서 정보시스템을 전공합니다. 만들어 보려고 한 학기를 쉬었고, 서울에서 829시간 금융 데이터 부트캠프를 마친 뒤 제 에이전트 파이프라인이 프로덕션에서 돈 인턴십을 했습니다."),
+      aboutP: t("I grew up moving — Jeju, a lakeside town near Geneva, Qingdao, Paris, then Hong Kong — and work in Korean, English and French. In most teams I'm the one who writes things down: notices, specs, decision logs. In 2026 I took a semester off to build: an 829-hour financial data bootcamp in Seoul, then an internship where my agent pipeline ran in production.",
+                "옮겨 다니며 자랐습니다. 제주, 제네바 호숫가의 작은 마을, 칭다오, 파리, 그리고 홍콩. 한국어·영어·프랑스어로 일합니다. 어느 팀에서든 대개 적어 두는 사람입니다. 공지, 명세, 결정 기록. 2026년에는 만들어 보려고 한 학기를 쉬었고, 서울에서 829시간 금융 데이터 부트캠프를 마친 뒤 제 에이전트 파이프라인이 프로덕션에서 돈 인턴십을 했습니다."),
       routeH: t("Route", "지나온 길"),
       eduH: t("Education", "학력"),
       skillsH: t("Toolkit", "도구"),
-      contactH: t("Let's talk.", "이야기해요."),
+      langsH: t("Languages", "언어"),
+      contactH: t("Say <em>hello</em>.", "<em>안녕</em>, 하고 말 걸어 주세요."),
       contactP: t("Open to roles in AI automation, product and data. Email is the fastest way to reach me.", "AI 자동화, 기획, 데이터 분야의 기회에 열려 있습니다. 이메일이 가장 빠릅니다."),
-      read: t("Read more →", "자세히 →"),
-      caseStudy: t("Case study →", "케이스 스터디 →"),
       period: t("Period", "기간"), ctx: t("Context", "맥락"), place: t("Place", "장소"),
       prevf: t("← Previous", "← 이전"), nextf: t("Next →", "다음 →"), close: t("Close", "닫기"),
-      next: t("Next", "다음"), now: t("Now", "지금")
+      next: t("next", "다음"), top: t("Back to top ↑", "맨 위로 ↑")
     };
     const u = k => tx(UI[k]);
+    const raw = k => UI[k][L()];
+    const HELLO = ["Hello", "안녕하세요", "Bonjour", "你好"];
 
-    // What goes where
+    // Selected work: id, category, one-line proof shown in the list and the hover card
     const WORK = [
-      ["aurora", t("Case competition · solo", "케이스 경진대회 · 개인"), "#6d1f55"],
-      ["pipeline", t("Internship · in production", "인턴 · 프로덕션 운영"), "#e2692b"],
-      ["alphaprobe", t("Bootcamp · Best Project Team", "부트캠프 · 최우수팀"), "#2f5fd6"],
-      ["mirae", t("AI Festival · team of 2", "AI 페스티벌 · 2인 팀"), "#1f7a6a"],
-      ["quant", t("Personal · runs every morning", "개인 · 매일 아침 운영"), "#c23a33"],
-      ["breathin", t("Data contest · shipped web app", "데이터 공모전 · 웹 출시"), "#3f8a3a"],
-      ["bloomberg", t("Trading challenge · team tool", "트레이딩 챌린지 · 팀 도구"), "#55267a"],
-      ["wiki", t("Internship · AI governance", "인턴 · AI 거버넌스"), "#8a6a12"]
+      ["aurora", t("Case competition", "케이스 경진대회"), t("Top 10% of 2,916", "2,916명 중 상위 10%")],
+      ["pipeline", t("Internship", "인턴십"), t("Ran in production", "프로덕션 운영")],
+      ["alphaprobe", t("Bootcamp, team lead", "부트캠프, 팀장"), t("30 → 3 min · Best Project Team", "30분 → 3분 · 최우수팀")],
+      ["mirae", t("AI Festival", "AI 페스티벌"), t("No invented numbers", "지어낸 숫자 차단")],
+      ["quant", t("Personal", "개인"), t("Runs every morning", "매일 아침 운영")],
+      ["breathin", t("Data contest", "데이터 공모전"), t("Spec to deployment", "기획부터 배포까지")],
+      ["bloomberg", t("Trading challenge", "트레이딩 챌린지"), t("Team tool", "팀 도구")],
+      ["wiki", t("Internship", "인턴십"), t("Rules enforced in code", "코드로 강제한 규칙")]
     ];
-    const COVER = {
-      pipeline: [t("Production", "프로덕션"), t("loads OAO's production database", "OAO 프로덕션 DB에 직접 적재")],
-      mirae: [t("Ledger", "원장"), t("filings as time-ordered facts", "공시를 시간 순 사실로")],
-      quant: [t("Daily", "매일"), t("briefing before the Korean open", "한국장 개장 전 브리핑")],
-      breathin: [t("Spec → EC2", "명세 → EC2"), t("from feature spec to deployment", "기능명세부터 배포까지")],
-      bloomberg: [t("Team app", "팀 앱"), t("charts, tracker, radar, chatbot", "차트·트래커·레이더·챗봇")],
-      wiki: [t("Rules in code", "코드로 된 규칙"), t("agent rules enforced, not just written", "써 두지 않고 강제한 에이전트 규칙")]
-    };
     const MORE = ["jungo", "backtest", "airbnb"];
     const EXP = ["manulife-coop", "oao", "bootcamp", "ta", "kaleidoscope", "kriss", "igem", "msa", "ambassador", "metacode"];
     const EDU = ["hkust", "korea-univ", "ib", "delf"];
-    const STATS = [
-      ["aurora", t("Top 10%", "상위 10%"), t("of 2,916 · AX Talent War", "2,916명 중 · AX인재전쟁")],
-      ["alphaprobe", t("30 → 3 min", "30분 → 3분"), t("per company report · AlphaProbe", "기업 보고서 1건 · 알파프로브")],
-      ["alphaprobe", t("Best Team", "최우수팀"), t("+ Best Trainee · Multicampus", "+ 최우수 훈련생 · 멀티캠퍼스")],
-      ["pipeline", t("In production", "프로덕션"), t("agent pipeline · OAO internship", "에이전트 파이프라인 · OAO 인턴")]
+
+    // Principles, each with evidence taken from data.js
+    const PRIN = [
+      [t("The model proposes. Code decides.", "모델은 제안하고, 코드가 결정한다."),
+       t("LLMs write the prose; rules and code own the numbers and decide what gets written.", "서술은 LLM이, 숫자와 반영 여부는 규칙과 코드가 맡습니다."),
+       [["pipeline", t("LLM only proposes; code checks before anything is written", "LLM은 제안만, 반영 전에 코드가 확인")],
+        ["aurora", t("AI text citing numbers the engine didn't produce is discarded", "엔진에 없는 숫자를 쓴 AI 문안은 버림")],
+        ["mirae", t("Code fixes evidence and numbers; the LLM only writes", "근거와 숫자는 코드, 서술만 LLM")]]],
+      [t("Not done until it's checked.", "확인하기 전엔 끝난 게 아니다."),
+       t("\"It works\" means it ran cleanly, more than once, on real data.", "\"된다\"는 실제 데이터에서 여러 번 깨끗하게 돌았다는 뜻입니다."),
+       [["pipeline", t("Done only after several clean days in a row", "며칠 연속 정상 동작 뒤에야 완료")],
+        ["aurora", t("63 golden tests; source files pinned by hash", "골든 테스트 63개, 원본은 해시로 고정")],
+        ["mirae", t("Rebuilt a teammate's branch from scratch before submitting", "제출 전 팀원 브랜치를 처음부터 다시 빌드")]]],
+      [t("Report it as it is.", "있는 그대로 보고한다."),
+       t("When a result is weaker than hoped, I say so — and fix the method.", "결과가 기대보다 약하면 그렇다고 말하고, 방법을 고칩니다."),
+       [["wiki", t("Reported the rules changed judgment only on company-specific questions", "규칙은 회사 고유 문항에서만 차이를 냈다고 보고")],
+        ["quant", t("Withdrew a parameter choice when 12 samples swung", "12회 표본이 흔들리자 파라미터 근거를 철회")],
+        ["alphaprobe", t("Flagged look-ahead bias and added a date cut-off", "look-ahead bias를 찾아 날짜 컷오프 추가")]]],
+      [t("Leave a system behind.", "떠난 뒤에도 돌아가게 남긴다."),
+       t("Wikis, decision logs, hand-over documents — so the work keeps running without me.", "위키, 결정 기록, 인계 문서. 제가 없어도 일이 계속 돌아가도록."),
+       [["wiki", t("Proposed and prototyped an LLM-maintained team wiki", "LLM이 유지하는 팀 위키를 제안하고 프로토타입")],
+        ["pipeline", t("Wrote the operations hand-over document", "운영 인계 문서 작성")],
+        ["bloomberg", t("Turned team decisions into screener rules and a decision log", "팀 결정을 스크리너 규칙과 결정 로그로")]]]
     ];
 
     const FILES = [];
     R.forEach(s => s.files.forEach(f => FILES.push({ f, s })));
     const byId = id => FILES.find(x => x.f.id === id);
     const workIds = WORK.map(w => w[0]);
+    const yr = f => { const m = tx(f.date).match(/20\d\d/g); return m ? m[m.length - 1] : ""; };
     let docList = [];
-
     const main = document.getElementById("main");
 
-    function workCard([id, kind, col], i) {
-      const x = byId(id), f = x.f;
-      const cover = f.big ? [f.big, f.bigNote] : COVER[id] || [f.title, ""];
-      const cs = (f.links || []).find(l => /\.html$/.test(l.href));
-      return `<article class="card${i < 2 ? " wide" : ""}" style="--cc:${col}">
-        <button class="cover" type="button" data-open="${id}" aria-label="${tx(f.title)}">
-          <span class="cno">${String(i + 1).padStart(2, "0")}</span>
-          <span class="ckind">${tx(kind)}</span>
-          <span class="cbig">${tx(cover[0])}</span>
-          <span class="cnote">${tx(cover[1])}</span>
-        </button>
-        <div class="cbody">
-          <p class="meta">${tx(f.date)}${f.team ? ` · ${tx(f.team)}` : ""}</p>
-          <h3><button type="button" data-open="${id}">${tx(f.title)}</button></h3>
-          <p class="sum">${tx(f.summary)}</p>
-          ${f.tags ? `<ul class="tags">${f.tags.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-          <p class="acts"><button type="button" class="lk" data-open="${id}">${u("read")}</button>${cs ? `<a class="lk" href="${esc(cs.href)}">${u("caseStudy")}</a>` : ""}${(f.links || []).filter(l => /^https:\/\/github/.test(l.href)).map(l => `<a class="lk gh" href="${esc(l.href)}">GitHub ↗</a>`).join("")}</p>
-        </div>
-      </article>`;
-    }
-
-    function row(id) {
+    function workRow([id, kind, proof], i) {
       const f = byId(id).f;
-      return `<li><button type="button" class="row" data-open="${id}">
-        <span class="rdate">${tx(f.date)}</span>
-        <span class="rmain"><b>${tx(f.title)}</b>${f.team ? `<span>${tx(f.team)}</span>` : ""}</span>
-        <span class="rsum">${tx(f.summary)}</span>
-        <span class="rgo" aria-hidden="true">→</span>
+      return `<li class="rv"><button type="button" class="wrow" data-open="${id}" data-i="${i}">
+        <span class="wn">${String(i + 1).padStart(2, "0")}</span>
+        <span class="wt">${tx(f.title)}</span>
+        <span class="wp">${tx(proof)}</span>
+        <span class="wk">${tx(kind)}</span>
+        <span class="wy">${yr(f)}</span>
       </button></li>`;
     }
-
-    function routeHTML() {
-      return `<ol class="route">${R.map(s => `<li class="${s.next ? "nxt" : ""}" style="--c:var(--${s.lane})">
-        <span class="stop" aria-hidden="true"></span>
-        <b>${tx(s.city)}</b><span class="when">${s.next ? `${u("next")} · ` : ""}${tx(s.when)}</span>
-        <span class="rp">${tx(s.place)}</span>
-      </li>`).join("")}</ol>`;
+    function row(id) {
+      const f = byId(id).f;
+      return `<li class="rv"><button type="button" class="row" data-open="${id}">
+        <span class="rd">${tx(f.date)}</span>
+        <span class="rm"><b>${tx(f.title)}</b>${f.team ? `<span>${tx(f.team)}</span>` : ""}</span>
+        <span class="rg" aria-hidden="true">↗</span>
+      </button></li>`;
     }
 
     function render() {
@@ -153,65 +151,111 @@
 
       main.innerHTML = `
       <section class="hero" id="top">
-        <p class="eyebrow">${u("eyebrow")}</p>
-        <h1>${u("name")}</h1>
-        <p class="lede">${u("lede")}</p>
-        <p class="status"><i aria-hidden="true"></i>${u("status")}</p>
-        <p class="cta">
-          <a class="btn solid" href="#work">${u("seeWork")}</a>
-          <a class="btn" href="mailto:${EMAIL}">${EMAIL}</a>
-          <a class="btn" href="${GH}">GitHub ↗</a>
-          <a class="btn" href="${LI}">LinkedIn ↗</a>
-        </p>
-        <ul class="stats">${STATS.map(([id, a, b]) => `<li><button type="button" data-open="${id}"><b>${tx(a)}</b><span>${tx(b)}</span></button></li>`).join("")}</ul>
+        <p class="hi"><span class="hw" id="hw">${lg === "ko" ? "안녕하세요" : "Hello"}</span>${u("hiTail")}</p>
+        <h1>${raw("head")}</h1>
+        <p class="sub">${u("sub")}</p>
+        <dl class="facts">
+          <div><dt>${u("now")}</dt><dd><i class="live" aria-hidden="true"></i>${u("nowV")}</dd></div>
+          <div><dt>${u("local")}</dt><dd id="clock">—</dd></div>
+          <div><dt>${L() === "ko" ? "링크" : "Links"}</dt><dd><a href="mailto:${EMAIL}">Email</a> · <a href="${GH}">GitHub</a> · <a href="${LI}">LinkedIn</a></dd></div>
+        </dl>
       </section>
 
       <section class="sec" id="work">
-        <header class="sh"><span class="sn">01</span><h2>${u("workH")}</h2><p>${u("workSub")}</p></header>
-        <div class="grid">${WORK.map(workCard).join("")}</div>
-        <h3 class="subh">${u("moreH")}</h3>
+        <h2 class="sh rv"><span>${u("workH")}</span><small>${WORK.length}</small></h2>
+        <ol class="wlist">${WORK.map(workRow).join("")}</ol>
+        <h3 class="subh rv">${u("moreH")}</h3>
         <ul class="rows">${MORE.map(row).join("")}</ul>
       </section>
 
+      <section class="sec" id="principles">
+        <h2 class="sh rv"><span>${u("prinH")}</span></h2>
+        <p class="lede rv">${u("prinSub")}</p>
+        <ol class="prin">${PRIN.map(([h, p, ev], i) => `<li class="rv">
+          <span class="pn">${["i", "ii", "iii", "iv"][i]}.</span>
+          <div><h3>${tx(h)}</h3><p>${tx(p)}</p>
+          <ul class="ev">${ev.map(([id, s]) => `<li><button type="button" data-open="${id}"><b>${tx(byId(id).f.title)}</b> — ${tx(s)}</button></li>`).join("")}</ul></div>
+        </li>`).join("")}</ol>
+      </section>
+
       <section class="sec" id="experience">
-        <header class="sh"><span class="sn">02</span><h2>${u("expH")}</h2></header>
+        <h2 class="sh rv"><span>${u("expH")}</span></h2>
         <ul class="rows">${EXP.map(row).join("")}</ul>
       </section>
 
       <section class="sec" id="about">
-        <header class="sh"><span class="sn">03</span><h2>${u("aboutH")}</h2></header>
+        <h2 class="sh rv"><span>${u("aboutH")}</span></h2>
         <div class="about">
-          <p class="abp">${u("aboutP")}</p>
-          <div>
-            <h3 class="subh">${u("eduH")}</h3>
-            <ul class="rows compact">${EDU.map(row).join("")}</ul>
+          <p class="abp rv">${u("aboutP")}</p>
+          <div class="side rv">
+            <h3 class="subh">${u("routeH")}</h3>
+            <ol class="route">${R.map(s => `<li class="${s.next ? "nx" : ""}"><b>${tx(s.city)}</b><span>${s.next ? u("next") + " · " : ""}${tx(s.when)}</span></li>`).join("")}</ol>
+            <h3 class="subh">${u("langsH")}</h3>
+            <p class="langs"><span>한국어</span><span>English</span><span>Français</span><span>中文</span></p>
           </div>
         </div>
-        <h3 class="subh">${u("routeH")}</h3>
-        ${routeHTML()}
-        <h3 class="subh">${u("skillsH")}</h3>
-        <dl class="skills">${SK.map(([a, b]) => `<div><dt>${tx(a)}</dt><dd>${tx(b)}</dd></div>`).join("")}</dl>
+        <h3 class="subh rv">${u("eduH")}</h3>
+        <ul class="rows">${EDU.map(row).join("")}</ul>
+        <h3 class="subh rv">${u("skillsH")}</h3>
+        <dl class="skills">${SK.slice(0, 4).map(([a, b]) => `<div class="rv"><dt>${tx(a)}</dt><dd>${tx(b)}</dd></div>`).join("")}</dl>
       </section>
 
       <section class="sec contact" id="contact">
-        <header class="sh"><span class="sn">04</span></header>
-        <h2>${u("contactH")}</h2>
-        <p>${u("contactP")}</p>
-        <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
-        <p class="cta"><a class="btn" href="${GH}">github.com/Giana0412 ↗</a><a class="btn" href="${LI}">LinkedIn ↗</a></p>
+        <h2 class="rv">${raw("contactH")}</h2>
+        <p class="rv">${u("contactP")}</p>
+        <a class="mail rv" href="mailto:${EMAIL}">${EMAIL}</a>
+        <p class="links rv"><a href="${GH}">GitHub ↗</a><a href="${LI}">LinkedIn ↗</a></p>
       </section>
-      <footer class="foot"><span>© 2026 ${u("name")}</span><a href="#top">↑ Top</a></footer>`;
+      <footer class="foot"><span>© 2026 ${u("name")}</span><a href="#top">${u("top")}</a></footer>`;
+      tick();
+      reveal();
       spy();
     }
 
-    // highlight current section in the nav
-    let io;
+    // small motions: rotating hello, local clock, reveal on scroll, nav highlight
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let hk = 0;
+    setInterval(() => {
+      const el = document.getElementById("hw");
+      if (!el || reduce) return;
+      el.classList.add("out");
+      setTimeout(() => { hk = (hk + 1) % HELLO.length; el.textContent = HELLO[hk]; el.classList.remove("out"); }, 380);
+    }, 2600);
+    function tick() {
+      const el = document.getElementById("clock");
+      if (el) el.textContent = new Intl.DateTimeFormat(L() === "ko" ? "ko-KR" : "en-GB", { timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()) + " HKT";
+    }
+    setInterval(tick, 20000);
+    let ro, io;
+    function reveal() {
+      if (ro) ro.disconnect();
+      if (reduce || !("IntersectionObserver" in window)) return main.querySelectorAll(".rv").forEach(e => e.classList.add("in"));
+      ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+      main.querySelectorAll(".rv").forEach(e => ro.observe(e));
+    }
     function spy() {
       if (io) io.disconnect();
       io = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
       }), { rootMargin: "-45% 0px -50% 0px" });
       main.querySelectorAll(".sec").forEach(s => io.observe(s));
+    }
+
+    // hover card that follows the cursor over the work list
+    const peek = document.getElementById("peek");
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if (fine) {
+      document.addEventListener("pointermove", e => {
+        const r = e.target.closest && e.target.closest(".wrow");
+        if (!r) { peek.classList.remove("on"); return; }
+        const w = WORK[+r.dataset.i], f = byId(w[0]).f;
+        if (peek.dataset.id !== w[0]) {
+          peek.dataset.id = w[0];
+          peek.innerHTML = `<span class="pk">${tx(w[1])} · ${tx(f.date)}</span><b>${tx(f.big || w[2])}</b><p>${tx(f.summary)}</p>${f.tags ? `<span class="pt">${f.tags.slice(0, 4).map(esc).join(" · ")}</span>` : ""}`;
+        }
+        peek.style.transform = `translate(${Math.min(e.clientX + 28, innerWidth - 340)}px, ${Math.min(e.clientY + 18, innerHeight - peek.offsetHeight - 16)}px)`;
+        peek.classList.add("on");
+      }, { passive: true });
     }
 
     // detail drawer
@@ -221,14 +265,15 @@
       const x = byId(id);
       if (!x) return;
       const f = x.f;
+      peek.classList.remove("on");
       docList = workIds.includes(id) ? workIds : MORE.includes(id) ? MORE : EXP.includes(id) ? EXP : EDU.includes(id) ? EDU : [id];
       const k = docList.indexOf(id), prev = docList[k - 1], next = docList[k + 1];
       const w = WORK.find(a => a[0] === id);
       openId = id;
       if (doc.hidden) lastFocus = document.activeElement;
       const secs = (f.sections || []).map(s => `<div class="dsec"><h3>${tx(s.h)}</h3>${s.p ? `<p>${tx(s.p)}</p>` : ""}${s.li ? `<ul>${s.li.map(l => `<li>${tx(l)}</li>`).join("")}</ul>` : ""}</div>`).join("");
-      doc.innerHTML = `<div class="sheet" style="--cc:${w ? w[2] : "var(--" + x.s.lane + ")"}">
-        <div class="dtop"><span class="dk">${w ? tx(w[1]) : tx(x.s.city)}</span><button class="close" type="button" id="doc-close">${u("close")} ✕</button></div>
+      doc.innerHTML = `<div class="sheet">
+        <div class="dtop"><span class="dk">${w ? tx(w[1]) : tx(x.s.city)}${docList.length > 1 ? ` · ${k + 1}/${docList.length}` : ""}</span><button class="close" type="button" id="doc-close">${u("close")} ✕</button></div>
         <h2 id="doc-title">${tx(f.title)}</h2>
         <p class="lead">${tx(f.summary)}</p>
         ${f.big ? `<p class="big">${tx(f.big)}<span>${tx(f.bigNote)}</span></p>` : ""}
@@ -238,12 +283,11 @@
           ${f.place ? `<div><dt>${u("place")}</dt><dd>${tx(f.place)}</dd></div>` : ""}
         </dl>
         ${secs}
-        ${f.tags ? `<ul class="tags">${f.tags.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-        ${f.links ? `<p class="dlinks">${f.links.map(l => `<a class="btn${/\.html$/.test(l.href) ? " solid" : ""}" href="${esc(l.href)}">${tx(l.label)}</a>`).join("")}</p>` : ""}
+        ${f.tags ? `<p class="tags">${f.tags.map(esc).join(" · ")}</p>` : ""}
+        ${f.links ? `<p class="dlinks">${f.links.map(l => `<a href="${esc(l.href)}">${tx(l.label)} ↗</a>`).join("")}</p>` : ""}
         ${f.private ? `<p class="priv">${tx(f.private)}</p>` : ""}
         ${docList.length > 1 ? `<div class="dbar">
           <button type="button" data-doc="${prev || ""}" ${prev ? "" : "disabled"}>${u("prevf")}</button>
-          <span>${k + 1} / ${docList.length}</span>
           <button type="button" data-doc="${next || ""}" ${next ? "" : "disabled"}>${u("nextf")}</button>
         </div>` : ""}
       </div>`;
