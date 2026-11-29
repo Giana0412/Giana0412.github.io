@@ -138,13 +138,14 @@ window.ROUTE = [
         summary: t("Market-research pipeline that runs every morning and sends a Telegram briefing before the Korean market opens.", "매일 아침 돌아 한국장 개장 전 텔레그램 브리핑을 보내는 시장 리서치 파이프라인."),
         sections: [
           { h: t("What's in it", "들어 있는 것"), li: [
-            t("Sector and style rotation, screening, a 5–7 stock model book with correlation filters and position caps.", "섹터·스타일 로테이션, 스크리닝, 상관 필터와 비중 상한을 둔 5–7종목 모델 북."),
+            t("Sector and style rotation, screening and a model book: 5–7 stocks with correlation filters and position caps until Nov 2026, equal weight since.", "섹터·스타일 로테이션, 스크리닝, 모델 북: 2026년 11월까지는 상관 필터와 비중 상한을 둔 5–7종목, 그 뒤로는 동일가중."),
             t("Paper tracking that records and scores its own calls.", "자기 판단을 기록하고 채점하는 페이퍼 트래킹."),
             t("After a silent failure, evening jobs chained in order with timeouts and locks, and a watchdog outside the chain.", "조용한 실패 뒤 저녁 잡을 타임아웃·락이 있는 순차 체인으로 묶고 체인 밖 감시견을 뒀습니다."),
-            t("Withdrew a backtest-based parameter choice when 12 samples swung with window alignment.", "12회 표본이 창 정렬에 따라 흔들리자 백테스트로 고른 파라미터 근거를 철회했습니다.") ] }
+            t("Withdrew a backtest-based parameter choice when 12 samples swung with window alignment.", "12회 표본이 창 정렬에 따라 흔들리자 백테스트로 고른 파라미터 근거를 철회했습니다.") ] },
+          { h: t("Nov 2026: testing my own signals", "2026.11: 내 신호를 검증하다"), p: t("Tested nine return signals on S&P 500 stocks and ETFs with decision rules written before running, sealed test periods and multiple-testing correction. Eight were negative. The briefing's stock and ETF rankings trailed equal weight by 3–7 percentage points a year, so they are now information only and the model book is equal weight. The one positive, volatility forecasting, moved into risk-lab.", "S&P 500·ETF 수익 신호 9개를 사전 판정 규칙, 봉인한 시험 구간, 다중검정 보정으로 검증했습니다. 8개가 음성이었습니다. 브리핑의 종목·ETF 순위가 동일가중보다 연 3~7%p 못해서 지금은 정보용으로만 보여 주고, 모델 북은 동일가중으로 바꿨습니다. 유일한 양성인 변동성 예측은 risk-lab으로 옮겼습니다.") }
         ],
         tags: ["Python", "Shell", "launchd", "yfinance", "gs-quant", "Telegram"],
-        links: [{ href: "https://github.com/Giana0412/quant_auto", label: t("github.com/Giana0412/quant_auto") }] },
+        links: [{ href: "writing/signal-validation.html", label: t("Write-up: what didn't work, and why", "글: 무엇이 안 됐고 왜") }, { href: "https://github.com/Giana0412/quant_auto", label: t("github.com/Giana0412/quant_auto") }] },
       { id: "mirae", no: "S-07", title: t("Disclosure Q&A agent", "공시 Agent"), date: t("Jul – Sep 2026", "2026.07 – 09"),
         team: t("Mirae Asset Securities AI Festival, team of 2", "미래에셋증권 AI Festival, 2인 팀"),
         summary: t("Answers questions about Korean corporate filings with the supporting filing attached, keeping invented numbers out.", "기업 공시 질문에 근거 공시를 붙여 답하고, 지어낸 숫자가 들어가지 않게 한 에이전트."),

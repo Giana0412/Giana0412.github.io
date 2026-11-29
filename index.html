@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="site.css?v=5">
   <script>
     try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
   </script>
@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js?v=4"></script>
+  <script src="data.js?v=5"></script>
   <script>
   {
     const root = document.documentElement;
@@ -42,7 +42,7 @@
     const UI = {
       name: t("Gyuhyeong Kim", "김규형"),
       skip: t("Skip to work", "작업으로 건너뛰기"),
-      nav: [["work", t("Work", "작업")], ["principles", t("How I work", "일하는 방식")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
+      nav: [["work", t("Work", "작업")], ["writing", t("Writing", "글")], ["principles", t("How I work", "일하는 방식")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
       lang: t("KR", "EN"),
       hiTail: t(", I'm Giana.", ", 김규형입니다."),
       head: t("I turn repetitive work into AI agents and automation, <em>and make sure every number can be checked.</em>",
@@ -53,6 +53,7 @@
       local: t("Hong Kong", "홍콩"),
       workH: t("Selected work", "대표 작업"),
       moreH: t("Smaller things", "작은 작업"),
+      writeH: t("Writing", "글"),
       prinH: t("How I work", "일하는 방식"),
       prinSub: t("Four habits that show up in almost everything below. Each comes with the work it came from.", "아래 작업 거의 모두에 나타나는 네 가지 습관. 각각 어디서 나왔는지 함께 적었습니다."),
       expH: t("Experience", "경력"),
@@ -85,6 +86,11 @@
       ["wiki", t("Internship", "인턴십"), t("Rules enforced in code", "코드로 강제한 규칙")]
     ];
     const MORE = ["jungo", "backtest", "airbnb"];
+    // Writing: [href, date, title, one line]
+    const POSTS = [
+      ["writing/signal-validation.html", t("Nov 2026", "2026.11"), t("What didn't work, and why", "무엇이 안 됐고 왜"),
+       t("Nine return signals on S&P 500 stocks and ETFs: eight negative, and my own briefing's rankings demoted.", "S&P 500·ETF 수익 신호 9개 검증: 8개 음성, 내 브리핑의 순위를 정보용으로.")]
+    ];
     const EXP = ["manulife-coop", "oao", "bootcamp", "ta", "kaleidoscope", "kriss", "igem", "msa", "ambassador", "metacode"];
     const EDU = ["hkust", "korea-univ", "ib", "delf"];
 
@@ -103,7 +109,7 @@
       [t("Report it as it is.", "있는 그대로 보고한다."),
        t("When a result is weaker than hoped, I say so and fix the method.", "결과가 기대보다 약하면 그렇다고 말하고, 방법을 고칩니다."),
        [["wiki", t("Reported the rules changed judgment only on company-specific questions", "규칙은 회사 고유 문항에서만 차이를 냈다고 보고")],
-        ["quant", t("Withdrew a parameter choice when 12 samples swung", "12회 표본이 흔들리자 파라미터 근거를 철회")],
+        ["quant", t("Tested nine signals, eight came back negative; demoted my own rankings to information only", "신호 9개 중 8개 음성, 내 브리핑의 순위를 정보용으로 낮춤")],
         ["alphaprobe", t("Flagged look-ahead bias and added a date cut-off", "look-ahead bias를 찾아 날짜 컷오프 추가")]]],
       [t("Leave a system behind.", "떠난 뒤에도 돌아가게 남긴다."),
        t("Wikis, decision logs and hand-over documents, so the work keeps running without me.", "위키, 결정 기록, 인계 문서. 제가 없어도 일이 계속 돌아가도록."),
@@ -166,6 +172,15 @@
         <ol class="wlist">${WORK.map(workRow).join("")}</ol>
         <h3 class="subh rv">${u("moreH")}</h3>
         <ul class="rows">${MORE.map(row).join("")}</ul>
+      </section>
+
+      <section class="sec" id="writing">
+        <h2 class="sh rv"><span>${u("writeH")}</span><small>${POSTS.length}</small></h2>
+        <ul class="rows">${POSTS.map(([href, d, ti, s]) => `<li class="rv"><a class="row" href="${href}">
+          <span class="rd">${tx(d)}</span>
+          <span class="rm"><b>${tx(ti)}</b><span>${tx(s)}</span></span>
+          <span class="rg" aria-hidden="true">↗</span>
+        </a></li>`).join("")}</ul>
       </section>
 
       <section class="sec" id="principles">
@@ -341,6 +356,7 @@
     if (h === "projects") document.getElementById("work").scrollIntoView();
     else if (R.some(s => s.id === h)) document.getElementById("about").scrollIntoView();
     else if (byId(h)) openDoc(h);
+    else if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
   }
   </script>
 </body>
