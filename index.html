@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js?v=6"></script>
+  <script src="data.js?v=7"></script>
   <script>
   {
     const root = document.documentElement;
@@ -88,6 +88,8 @@
     const MORE = ["jungo", "backtest", "airbnb"];
     // Writing: [href, date, title, one line]
     const POSTS = [
+      ["writing/oao-internship.html", t("Nov 2026", "2026.11"), t("Four months at OAO", "OAO에서의 넉 달"),
+       t("Internship retrospective: an agent pipeline in production, a team wiki, and what I got wrong.", "인턴 회고: 프로덕션에서 돈 파이프라인, 팀 위키, 그리고 못한 것."),],
       ["writing/alphaprobe-reread.html", t("Nov 2026", "2026.11"), t("AlphaProbe, re-read", "알파프로브 다시 읽기"),
        t("A seven-week team project, checked against what I know now: what held up and what I'd call wrong.", "7주 팀 프로젝트를 지금의 기준으로 다시 읽었다. 잘한 판단과 지금 보면 틀린 것."),],
       ["writing/signal-validation.html", t("Nov 2026", "2026.11"), t("What didn't work, and why", "무엇이 안 됐고 왜"),
