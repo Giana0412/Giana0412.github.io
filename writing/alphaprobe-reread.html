@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AlphaProbe, re-read · Gyuhyeong Kim</title>
+  <meta name="description" content="A seven-week team project building a multi-agent stock evaluator, re-read with the standards I set later: what held up, and what I would now call wrong.">
+  <meta name="theme-color" content="#f3f0e8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../site.css?v=6">
+  <script>
+    try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../#writing"><span class="L-en">Gyuhyeong Kim</span><span class="L-ko">김규형</span></a>
+    <nav class="nav" aria-label="Back"><a href="../#writing"><span class="L-en">← All work</span><span class="L-ko">← 전체 작업</span></a></nav>
+    <button class="lang" id="lang-toggle" type="button"></button>
+  </header>
+
+  <main class="post">
+    <article class="L-en" lang="en">
+      <p class="pmeta">Retrospective · 30 Nov 2026 · AlphaProbe</p>
+      <h1>AlphaProbe, re-read</h1>
+      <p class="pdek">What a seven-week team project on a multi-agent stock evaluator taught me, checked against what I know now</p>
+<p>In April and May 2026, four of us spent seven weeks building a multi-agent stock evaluation system as the final project of a bootcamp. I was team lead (presentations and documents) and owned the Market and Issue agents. The project won Best Project Team. I went back through the seven weekly journals the team wrote and re-read them with the standards I set in November while <a href="signal-validation.html">testing nine return signals</a>. Some calls held up. Others were problems we had named ourselves and then did not act on.</p>
+<h2>What we built</h2>
+<p>A system that evaluates 30 listed Korean semiconductor deep-tech companies for individual investors. Six domain agents (Finance, Valuation, Tech, Market, Issue, Macro) each output a view with evidence as JSON; an Auditor checks the evidence and numbers; a Chair combines everything into a one-page investment note. Results were shown in a Streamlit dashboard.</p>
+<div class="tw"><table><thead><tr><th>Week</th><th>What happened</th></tr></thead><tbody><tr><td>1</td><td>After mentor feedback, narrowed the audience to individual investors and decided to back the LLMs with rules and ML we wrote ourselves</td></tr><tr><td>2</td><td>Agent owners, a feature-based <code>src</code> layout with PRs, and three evaluation axes (direction accuracy, false-alarm rate, evidence–attribution agreement)</td></tr><tr><td>3</td><td>Added the Auditor as a fail-closed gate at an 85% threshold; a full run grew to 27 min 30 s</td></tr><tr><td>4</td><td>Chose IC and buy / hold / sell (1, 0, −1) for evaluation; temperature 0 for consistent reports</td></tr><tr><td>5</td><td>Concluded that backtests before the LLMs' knowledge cut-off can't be trusted; 5 → 30 companies; run time 4 min 30 s</td></tr><tr><td>6</td><td>Replaced fixed agent weights with Dynamic Model Averaging (DMA)</td></tr><tr><td>7</td><td>Seven-month backtest: average return +5.72% vs +7.22% for equal-weight buy-and-hold</td></tr></tbody></table></div>
+<p>My part: scheduling, documents and presentations as team lead; the Market agent (a pipeline that extracts value-chain and competition data from DART annual reports, scaled from 5 to 30 companies); date cut-offs for the Issue agent; and, as first author of the conference abstract, the evidence–attribution agreement metric. Teammates built Finance, Tech, Macro, Valuation, the Auditor and most of the dashboard.</p>
+<h2>Calls that held up</h2>
+<ul><li><strong>We measured how strict checking should be.</strong> At an 85% Auditor threshold, unsupported claims dropped sharply, but run time went up and less information survived into the report. At 70–75% the reverse happened. The team concluded the Auditor should not just filter, but compare against source data and send back what to fix.</li><li><strong>Numbers belong to code, not the LLM.</strong> The Finance note read ₩93.7 billion as ₩937.3 billion. A mentor told us to fix this with rule-based post-processing, not the prompt. Finance then tried computing the view and confidence in Python before handing them to the LLM, and Macro added a coverage penalty that cuts confidence when data is missing.</li><li><strong>We caught different answers to the same question.</strong> The Market agent changed a company's value-chain category from run to run, and put a fabless chip designer under back-end packaging. I expanded the categories from 5 to 15 and put tie-break rules and a per-company answer key, based on annual reports, into the prompt.</li><li><strong>We blocked future data.</strong> I found that Market and Issue could read prices and news after the evaluation date, so they now read only up to <code>as_of_date</code>, with separate windows for the current and previous month.</li><li><strong>We doubted the past the LLMs already knew.</strong> In week 5 we checked the models' knowledge cut-offs (February and May 2025) and wrote that backtests before them are hard to trust.</li></ul>
+<h2>What I'd now call wrong</h2>
+<ul><li><strong>We named the problem, then tested inside it.</strong> In week 5 we planned evaluation on March–April 2026, after the cut-offs. The final backtest ran on January–July 2025, a period most of the models had already seen.</li><li><strong>The decision rule wasn't written first.</strong> In week 6 the same signals were scored three ways: 20-day excess return (47.8%), closing price (65.8%) and target label (47.8%). We used the highest. That is choosing the rule after seeing the result.</li><li><strong>The comparison didn't match.</strong> The final strategy was long the top 5 and short the bottom 5; the baseline was a long-only equal-weight book of all 30. We compared two different risk profiles by average return. Over seven months the gap was −1.50 pp, and we read one month (February 2025, +16.9 pp) as a possible sign of downside protection.</li><li><strong>DMA wasn't running yet.</strong> With too little history, all six agents started at equal 1/6 weights. The seven-month result reflects an equal-weight average signal more than DMA.</li><li><strong>The sample was small.</strong> In week 5 we wrote that a meaningful test needs at least 30 observations; the final judgement used seven months.</li><li><strong>There was no rule for the headline number.</strong> The final presentation reported DMA momentum +39% vs simple momentum +19%, before trading costs. Within one project, the number ranged from −1.5 pp to +20 pp depending on what was compared over which period. The judges' feedback said the same: the headline performance was unclear, and costs and overfitting needed checking.</li></ul>
+<h2>What I changed afterwards</h2>
+<p>Most of the framework I used in November to <a href="signal-validation.html">test nine return signals</a> comes from here: write the decision rule in the code header first, seal the test period, use equal weight as the baseline, and discount for how many times you looked. In the agent-alpha experiment from that study, the more backtest results an LLM agent saw, the better its development scores and the worse its test scores. Week after week of adjusting weights, thresholds and prompts after seeing results in AlphaProbe had the same shape.</p>
+<p>Some things I kept: code owns the numbers and the LLM only writes; run the same input several times to see if the answer holds; and date cut-offs.</p>
+<h2>Sources and limits</h2>
+<ul><li>Based on the team's seven weekly project journals (17 Apr – 27 May 2026) and the final presentation. The journals were written by the team together.</li><li>"What I'd now call wrong" is my own re-reading with November's standards. At the time, the team's priority was shipping a working pipeline in seven weeks.</li></ul>
+
+    </article>
+    <article class="L-ko" lang="ko">
+      <p class="pmeta">회고 · 2026.11.30 · 알파프로브</p>
+      <h1>알파프로브 다시 읽기</h1>
+      <p class="pdek">7주 팀 프로젝트로 만든 멀티에이전트 투자 평가 시스템을, 지금의 기준으로 다시 읽었다</p>
+<p>2026년 4~5월, 부트캠프 최종 프로젝트로 4명이 7주 동안 멀티에이전트 투자 평가 시스템을 만들었다. 나는 팀장(발표·문서)이었고 Market·Issue 에이전트를 맡았다. 프로젝트는 최우수팀으로 뽑혔다. 그때 팀이 매주 쓴 수행일지 7편을, 11월에 <a href="signal-validation.html">수익 신호 9개를 검증하며</a> 세운 기준으로 다시 읽었다. 잘한 판단도 있었고, 지금 보면 스스로 짚어 놓고 지키지 못한 것도 있었다.</p>
+<h2>무엇을 만들었나</h2>
+<p>반도체 딥테크 상장기업 30곳을 개인 투자자 눈높이로 평가하는 시스템이다. 영역별 에이전트 6개(Finance, Valuation, Tech, Market, Issue, Macro)가 각자 판단과 근거를 JSON으로 내면, Auditor가 근거와 수치를 검증하고, Chair가 한 장짜리 투자 의견서로 묶는다. 결과는 Streamlit 대시보드로 보여 줬다.</p>
+<div class="tw"><table><thead><tr><th>주차</th><th>한 일</th></tr></thead><tbody><tr><td>1</td><td>멘토 피드백으로 대상을 개인 투자자로 좁히고, LLM에게 다 맡기지 않고 규칙·ML을 직접 구현해 보완하기로 함</td></tr><tr><td>2</td><td>에이전트별 담당, 기능별 <code>src</code> 구조와 PR 절차, 검증 3축(방향 정확도, 오탐률, 근거-기여도 일치율)</td></tr><tr><td>3</td><td>Auditor를 85% 기준 fail-close 게이트로 붙임. 전체 실행이 27분 30초로 늘어남</td></tr><tr><td>4</td><td>평가를 IC와 매수·보유·매도(1, 0, −1)로 정함. 리포트 일관성을 위해 temperature 0</td></tr><tr><td>5</td><td>LLM 지식 컷오프 이전 구간의 백테스트는 믿기 어렵다고 결론. 대상 5 → 30개사, 실행 4분 30초</td></tr><tr><td>6</td><td>고정 가중치를 DMA(Dynamic Model Averaging) 동적 가중치로 다시 설계</td></tr><tr><td>7</td><td>7개월 백테스트: 평균 수익률 +5.72%, 동일가중 보유 +7.22%</td></tr></tbody></table></div>
+<p>내 몫은 팀장으로서의 일정·문서·발표, Market 에이전트(DART 사업보고서에서 밸류체인·경쟁구조를 뽑는 파이프라인, 5개사에서 30개사로 확장), Issue 에이전트의 날짜 컷오프, 그리고 학술 초록 제1저자로서 근거-기여도 일치율 지표였다. Finance·Tech·Macro·Valuation·Auditor와 대시보드 대부분은 팀원들이 만들었다.</p>
+<h2>잘한 판단</h2>
+<ul><li><strong>검증을 얼마나 세게 할지 실측했다.</strong> Auditor 통과 기준을 85%로 두면 근거 없는 정보는 크게 줄었지만 실행 시간이 늘고 보고서에 남는 정보도 줄었다. 70~75%로 낮추면 그 반대였다. 팀은 여기서 Auditor가 거르기만 하는 필터가 아니라, 원자료와 대조해 고칠 것을 돌려보내는 게이트여야 한다고 결론 냈다.</li><li><strong>숫자는 LLM이 아니라 코드로.</strong> Finance 의견서가 937억 원을 9,373억 원으로 읽는 단위 오류가 나왔다. 멘토는 이걸 프롬프트가 아니라 규칙 기반 후처리로 고치라고 했다. 이후 Finance는 의견과 신뢰도를 파이썬으로 먼저 계산해 LLM에 넘겨 봤고, Macro는 데이터가 빠진 만큼 신뢰도를 깎는 coverage penalty를 넣었다.</li><li><strong>같은 질문에 다른 답이 나오는 문제를 잡았다.</strong> Market 에이전트는 실행할 때마다 같은 회사의 밸류체인 분류가 바뀌었고, 팹리스를 후공정 패키징으로 넣는 오분류도 있었다. 분류를 5개에서 15개로 늘리고, 동점 처리 순서와 사업보고서 기준의 기업별 정답표를 프롬프트에 넣었다.</li><li><strong>미래 데이터를 막았다.</strong> Market·Issue가 평가일 이후의 가격·뉴스를 읽을 수 있다는 걸 찾아, 평가 기준일(as_of_date)까지만 보게 하고 이번 달·지난달 창을 나눴다.</li><li><strong>LLM이 이미 아는 과거를 의심했다.</strong> 5주차 회의에서 쓰던 모델들의 지식 컷오프(2025년 2월, 5월)를 확인하고, 그 이전 구간의 백테스트는 믿기 어렵다고 적었다.</li></ul>
+<h2>지금 보면 틀린 것</h2>
+<ul><li><strong>짚어 놓고 그 구간에서 시험했다.</strong> 5주차에는 2026년 3~4월, 컷오프 이후로 평가를 설계했다. 그런데 최종 백테스트는 2025년 1~7월에서 돌았다. 지식 컷오프가 2025년 2월·5월인 모델이 대부분 이미 본 기간이다.</li><li><strong>판정 기준을 먼저 적지 않았다.</strong> 6주차에 같은 신호를 20일 초과수익률(47.8%), 종가(65.8%), 목표 라벨(47.8%) 세 기준으로 채점했고, 가장 높은 종가 기준을 썼다. 결과를 보고 기준을 고른 셈이다.</li><li><strong>비교 대상이 맞지 않았다.</strong> 최종 전략은 상위 5종목 매수·하위 5종목 공매도인데, 기준선은 30종목 동일가중 보유였다. 위험 구조가 다른 둘을 평균 수익률로 비교했다. 7개월 평균은 −1.50%p였고, 2025년 2월 한 달의 +16.9%p를 두고 하락장 방어 가능성을 적었다.</li><li><strong>DMA가 아직 돌지 않았다.</strong> 누적 성과가 모자라 6개 에이전트 모두 1/6 균등 가중치로 시작했다. 7개월 결과는 DMA의 효과가 아니라 균등 평균 신호의 결과에 가깝다.</li><li><strong>표본이 작았다.</strong> 5주차에 통계적으로 의미 있으려면 표본이 최소 30개는 필요하다고 적어 놓고, 최종 판단은 7개월로 했다.</li><li><strong>대표 숫자를 고르는 기준이 없었다.</strong> 최종 발표에는 DMA 모멘텀 +39%, 단순 모멘텀 +19%(거래 비용 미반영)를 냈다. 같은 프로젝트에서 무엇과 어느 기간을 비교하느냐에 따라 숫자가 −1.5%p에서 +20%p까지 갈렸다. 심사 피드백도 대표 성능 제시가 부족하고 거래 비용과 과적합을 검토해야 한다는 것이었다.</li></ul>
+<h2>그 뒤로 바꾼 것</h2>
+<p>11월에 개인 저장소에서 <a href="signal-validation.html">수익 신호 9개를 검증할 때</a> 쓴 틀은 대부분 여기서 나왔다. 판정 규칙을 코드 머리말에 먼저 적고, 시험 구간을 봉인하고, 동일가중을 기준선으로 두고, 여러 번 본 만큼 깎는다. 같은 연구의 에이전트 알파 실험에서는 LLM에게 백테스트 결과를 보여 줄수록 개발 성적만 오르고 시험 성적은 떨어졌다. 알파프로브에서 매주 결과를 보고 가중치·기준·프롬프트를 고친 과정도 구조가 같았다.</p>
+<p>반대로 그대로 가져간 것도 있다. 숫자는 코드가 정하고 LLM은 서술만 맡는다는 원칙, 같은 입력에 같은 답이 나오는지 반복 실행해 보는 습관, 그리고 날짜 컷오프다.</p>
+<h2>출처와 한계</h2>
+<ul><li>근거는 팀 블로그의 주차별 수행일지 1~7편(2026-04-17 ~ 05-27)과 최종 발표 자료다. 수행일지는 팀이 함께 썼다.</li><li>지금 보면 틀린 것은 11월의 기준으로 다시 읽은 내 판단이다. 당시 팀은 7주 안에 동작하는 파이프라인을 내는 것이 우선이었다.</li></ul>
+
+    </article>
+    <p class="pfoot"><a href="signal-validation.html"><span class="L-en">Related: What didn't work, and why</span><span class="L-ko">이어서: 무엇이 안 됐고 왜</span></a><a href="../#writing"><span class="L-en">Back to the portfolio ↑</span><span class="L-ko">포트폴리오로 ↑</span></a></p>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, b = document.getElementById("lang-toggle");
+      function set() {
+        var ko = root.lang === "ko";
+        b.textContent = ko ? "EN" : "KR";
+        b.setAttribute("aria-label", ko ? "View in English" : "한국어로 보기");
+        document.title = ko ? "알파프로브 다시 읽기 · 김규형" : "AlphaProbe, re-read · Gyuhyeong Kim";
+      }
+      b.addEventListener("click", function () {
+        root.lang = root.lang === "ko" ? "en" : "ko";
+        try { localStorage.setItem("lang", root.lang); } catch (e) {}
+        set();
+      });
+      set();
+    })();
+  </script>
+</body>
+</html>

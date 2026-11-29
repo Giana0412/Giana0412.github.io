@@ -121,12 +121,12 @@ window.ROUTE = [
           { h: t("My part", "내 몫"), li: [
             t("Owned the Market and Issue agents; extended Market from 5 to 30 companies with automatic DART code mapping.", "Market·Issue 에이전트 담당. DART 코드 자동 매핑으로 Market 대상을 5곳에서 30곳으로 넓혔습니다."),
             t("Flagged look-ahead bias (no date cut-off) and added a cut-off.", "날짜 컷오프가 없어 생기는 look-ahead bias를 찾아 컷오프를 넣었습니다."),
-            t("Backtest: DMA momentum +39% vs +19% simple momentum, before transaction costs.", "백테스트: DMA 모멘텀 +39%, 단순 모멘텀 +19%(거래 비용 미반영)."),
+            t("Backtest: DMA momentum +39% vs +19% simple momentum, before transaction costs. Against equal-weight buy-and-hold over seven months it trailed by 1.5 pp; the write-up explains why I no longer lead with the first number.", "백테스트: DMA 모멘텀 +39%, 단순 모멘텀 +19%(거래 비용 미반영). 7개월 동일가중 보유와 비교하면 1.5%p 뒤졌습니다. 앞의 숫자를 더는 대표로 쓰지 않는 이유는 회고 글에 적었습니다."),
             t("First author of an abstract proposing an evidence–contribution agreement (GAA) metric.", "근거-기여도 일치율(GAA) 지표를 제안한 초록의 제1저자.") ] },
           { h: t("After", "이후"), p: t("The same team adapted it for the JB Financial Group contest, with me as PM.", "같은 팀이 JB금융그룹 공모전용으로 확장했고 저는 PM을 맡았습니다.") }
         ],
         tags: ["Python", "LangGraph", "OpenAI API", "Gemini API", "DART API", "SQLite"],
-        links: [{ href: "https://github.com/Giana0412/jbproject", label: t("github.com/Giana0412/jbproject") }] },
+        links: [{ href: "writing/alphaprobe-reread.html", label: t("Write-up: AlphaProbe, re-read", "글: 알파프로브 다시 읽기") }, { href: "https://github.com/Giana0412/jbproject", label: t("github.com/Giana0412/jbproject") }] },
       { id: "bootcamp", no: "S-04", title: t("Multicampus bootcamp", "멀티캠퍼스 부트캠프"), date: t("Dec 2025 – Jun 2026", "2025.12 – 2026.06"),
         team: t("Financial Data Analysis, 829 hours", "금융데이터분석, 829시간"),
         summary: t("Statistics, machine learning, time series, NLP, LLM agents (LangChain, LangGraph), quant strategy, recommender systems.", "통계, 머신러닝, 시계열, NLP, LLM 에이전트(LangChain, LangGraph), 퀀트 전략, 추천시스템.") },
