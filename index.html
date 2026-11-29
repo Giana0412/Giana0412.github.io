@@ -3,32 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gyuhyeong Kim</title>
-  <meta name="description" content="Gyuhyeong (Giana) Kim, Information Systems at HKUST. An archive of projects along the route Jeju, Gland, Qingdao, Paris, Hong Kong and Seoul: AI agents and automation for finance and operations.">
+  <title>Gyuhyeong Kim — Portfolio</title>
+  <meta name="description" content="Gyuhyeong (Giana) Kim, Information Systems at HKUST. I build AI agents and automation for finance and operations, with numbers that can be checked.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <script>
     try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
   </script>
 </head>
 <body>
+  <a class="skip" href="#work" id="skip"></a>
   <header class="top">
-    <button class="name" id="home" type="button"><span class="nm"></span></button>
-    <ol class="dots" id="dots" aria-label="Route"></ol>
-    <div class="tb">
-      <button class="chip" id="to-contact" type="button"></button>
-      <button class="chip" id="lang-toggle" type="button"></button>
-    </div>
+    <a class="name" href="#top" id="nm"></a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <button class="chip" id="lang-toggle" type="button"></button>
   </header>
 
-  <main class="track" id="track" aria-live="polite">
-    <svg class="route" id="route" aria-hidden="true"></svg>
-  </main>
-
-  <button class="edge prev" id="prev" type="button" aria-label="Previous stop"><span></span></button>
-  <button class="edge next" id="next" type="button"><span id="next-label"></span></button>
+  <main id="main"></main>
 
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
@@ -40,266 +33,269 @@
     const L = () => (root.lang === "ko" ? "ko" : "en");
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const tx = o => (o == null ? "" : esc(typeof o === "string" ? o : o[L()]));
+    const t = (en, ko) => ({ en, ko: ko ?? en });
+    const EMAIL = "gyuhyeongkim412@gmail.com", GH = "https://github.com/Giana0412", LI = "https://www.linkedin.com/in/gyuhyeong-kim";
+
     const UI = {
-      name: { en: "Gyuhyeong Kim", ko: "김규형" },
-      contact: { en: "Contact", ko: "연락" },
-      lang: { en: "한국어", ko: "English" },
-      stop: { en: "Stop", ko: "정거장" },
-      open: { en: "Open file →", ko: "파일 열기 →" },
-      next: { en: "Next", ko: "다음" },
-      prevf: { en: "← Previous file", ko: "← 이전 파일" },
-      nextf: { en: "Next file →", ko: "다음 파일 →" },
-      close: { en: "Close ✕", ko: "닫기 ✕" },
-      period: { en: "Period", ko: "기간" },
-      where: { en: "Filed under", ko: "보관 위치" },
-      ctx: { en: "Context", ko: "맥락" },
-      end: { en: "End of the line", ko: "종착역" },
-      lede: { en: "I build AI agents and automation that take repetitive work off people's hands, mostly in finance and operations, and I make sure the numbers can be checked.", ko: "반복되는 일을 AI 에이전트와 자동화로 바꾸는 일을 합니다. 주로 금융과 운영 분야이고, 숫자는 언제나 확인할 수 있게 만듭니다." },
-      facts: { en: "BBA Information Systems, HKUST · graduating Dec 2027<br>Korean · English · French · Chinese (basic)", ko: "HKUST 경영학부 정보시스템 전공 · 2027년 12월 졸업 예정<br>한국어 · 영어 · 프랑스어 · 중국어(기초)" },
-      howto: { en: "This is an archive along my route. Move to the right edge, press → or swipe to travel. Click a folder tab to open it.", ko: "제가 지나온 노선을 따라 정리한 아카이브입니다. 오른쪽 끝에 마우스를 대거나 → 키, 스와이프로 이동하고, 폴더 탭을 누르면 열립니다." },
-      endIntro: { en: "Open to roles in AI automation, product and data. Email is the fastest way to reach me.", ko: "AI 자동화, 기획, 데이터 분야의 기회에 열려 있습니다. 이메일이 가장 빠릅니다." }
+      name: t("Gyuhyeong Kim", "김규형"),
+      skip: t("Skip to work", "작업으로 건너뛰기"),
+      nav: [["work", t("Work", "작업")], ["experience", t("Experience", "경력")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
+      lang: t("한국어", "English"),
+      eyebrow: t("AI automation · Finance & operations", "AI 자동화 · 금융과 운영"),
+      lede: t("I build AI agents and automation that take repetitive work off people's hands, mostly in finance and operations, and I make sure the numbers can be checked.", "반복되는 일을 AI 에이전트와 자동화로 바꾸는 일을 합니다. 주로 금융과 운영 분야이고, 숫자는 언제나 확인할 수 있게 만듭니다."),
+      status: t("Incoming Co-op · Manulife, Digital Platforms · Jan 2027", "Manulife Digital Platforms 코업 예정 · 2027.01"),
+      facts: t("BBA Information Systems, HKUST · graduating Dec 2027", "HKUST 경영학부 정보시스템 전공 · 2027년 12월 졸업 예정"),
+      seeWork: t("See selected work ↓", "대표 작업 보기 ↓"),
+      workH: t("Selected work", "대표 작업"),
+      workSub: t("Agents and pipelines I designed, built or led, from contests to production.", "공모전부터 프로덕션까지, 제가 설계하고 만들고 이끈 에이전트와 파이프라인."),
+      moreH: t("Also built", "그 밖에 만든 것"),
+      expH: t("Experience", "경력"),
+      aboutH: t("About", "소개"),
+      aboutP: t("I grew up moving — Jeju, Switzerland, Qingdao, Paris, then Hong Kong — and work in Korean, English and French. I study Information Systems at HKUST. I took a semester off to build: an 829-hour financial data bootcamp in Seoul, then an internship where my agent pipeline ran in production.", "제주, 스위스, 칭다오, 파리, 그리고 홍콩. 옮겨 다니며 자랐고 한국어·영어·프랑스어로 일합니다. HKUST에서 정보시스템을 전공합니다. 만들어 보려고 한 학기를 쉬었고, 서울에서 829시간 금융 데이터 부트캠프를 마친 뒤 제 에이전트 파이프라인이 프로덕션에서 돈 인턴십을 했습니다."),
+      routeH: t("Route", "지나온 길"),
+      eduH: t("Education", "학력"),
+      skillsH: t("Toolkit", "도구"),
+      contactH: t("Let's talk.", "이야기해요."),
+      contactP: t("Open to roles in AI automation, product and data. Email is the fastest way to reach me.", "AI 자동화, 기획, 데이터 분야의 기회에 열려 있습니다. 이메일이 가장 빠릅니다."),
+      read: t("Read more →", "자세히 →"),
+      caseStudy: t("Case study →", "케이스 스터디 →"),
+      period: t("Period", "기간"), ctx: t("Context", "맥락"), place: t("Place", "장소"),
+      prevf: t("← Previous", "← 이전"), nextf: t("Next →", "다음 →"), close: t("Close", "닫기"),
+      next: t("Next", "다음"), now: t("Now", "지금")
     };
-    const u = k => esc(UI[k][L()]);
-    const lanes = [
-      { k: "pa", en: "Paris", ko: "파리" }, { k: "ch", en: "Switzerland", ko: "스위스" },
-      { k: "qd", en: "Qingdao", ko: "칭다오" }, { k: "kr", en: "Korea", ko: "한국" }, { k: "hk", en: "Hong Kong", ko: "홍콩" }
+    const u = k => tx(UI[k]);
+
+    // What goes where
+    const WORK = [
+      ["aurora", t("Case competition · solo", "케이스 경진대회 · 개인"), "#6d1f55"],
+      ["pipeline", t("Internship · in production", "인턴 · 프로덕션 운영"), "#e2692b"],
+      ["alphaprobe", t("Bootcamp · Best Project Team", "부트캠프 · 최우수팀"), "#2f5fd6"],
+      ["mirae", t("AI Festival · team of 2", "AI 페스티벌 · 2인 팀"), "#1f7a6a"],
+      ["quant", t("Personal · runs every morning", "개인 · 매일 아침 운영"), "#c23a33"],
+      ["breathin", t("Data contest · shipped web app", "데이터 공모전 · 웹 출시"), "#3f8a3a"],
+      ["bloomberg", t("Trading challenge · team tool", "트레이딩 챌린지 · 팀 도구"), "#55267a"],
+      ["wiki", t("Internship · AI governance", "인턴 · AI 거버넌스"), "#8a6a12"]
     ];
-    const PAL = [["#6d1f55", "#fff"], ["#e2692b", "#fff"], ["#2f7d6d", "#fff"], ["#cf3a2f", "#fff"], ["#55267a", "#fff"], ["#3157d6", "#fff"], ["#bf5b8f", "#fff"], ["#f1d94a", "#1b1b1b"], ["#1f6f8b", "#fff"], ["#2b2b2b", "#fff"]];
-    const FEAT = [["aurora", { en: "Top 10% of 2,916", ko: "2,916명 중 상위 10%" }], ["alphaprobe", { en: "30 → 3 min, Best Team", ko: "30분 → 3분, 최우수팀" }], ["pipeline", { en: "Ran in production", ko: "프로덕션 운영" }]];
+    const COVER = {
+      pipeline: [t("Production", "프로덕션"), t("loads OAO's production database", "OAO 프로덕션 DB에 직접 적재")],
+      mirae: [t("Ledger", "원장"), t("filings as time-ordered facts", "공시를 시간 순 사실로")],
+      quant: [t("Daily", "매일"), t("briefing before the Korean open", "한국장 개장 전 브리핑")],
+      breathin: [t("Spec → EC2", "명세 → EC2"), t("from feature spec to deployment", "기능명세부터 배포까지")],
+      bloomberg: [t("Team app", "팀 앱"), t("charts, tracker, radar, chatbot", "차트·트래커·레이더·챗봇")],
+      wiki: [t("Rules in code", "코드로 된 규칙"), t("agent rules enforced, not just written", "써 두지 않고 강제한 에이전트 규칙")]
+    };
+    const MORE = ["jungo", "backtest", "airbnb"];
+    const EXP = ["manulife-coop", "oao", "bootcamp", "ta", "kaleidoscope", "kriss", "igem", "msa", "ambassador", "metacode"];
+    const EDU = ["hkust", "korea-univ", "ib", "delf"];
+    const STATS = [
+      ["aurora", t("Top 10%", "상위 10%"), t("of 2,916 · AX Talent War", "2,916명 중 · AX인재전쟁")],
+      ["alphaprobe", t("30 → 3 min", "30분 → 3분"), t("per company report · AlphaProbe", "기업 보고서 1건 · 알파프로브")],
+      ["alphaprobe", t("Best Team", "최우수팀"), t("+ Best Trainee · Multicampus", "+ 최우수 훈련생 · 멀티캠퍼스")],
+      ["pipeline", t("In production", "프로덕션"), t("agent pipeline · OAO internship", "에이전트 파이프라인 · OAO 인턴")]
+    ];
 
-    // flat list of files with their stop and colour
     const FILES = [];
-    R.forEach((s, si) => s.files.forEach((f, fi) => FILES.push({ f, s, si, col: fi % 3, pal: PAL[FILES.length % PAL.length] })));
+    R.forEach(s => s.files.forEach(f => FILES.push({ f, s })));
     const byId = id => FILES.find(x => x.f.id === id);
+    const workIds = WORK.map(w => w[0]);
+    let docList = [];
 
-    const track = document.getElementById("track");
-    const svg = document.getElementById("route");
-    const N = R.length + 1; // + end panel
-    let cur = 0, tgt = 0;
+    const main = document.getElementById("main");
 
-    const tabShape = '<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C20 48 18 0 44 0 H256 C282 0 280 48 300 48 Z"/></svg>';
-
-    function folderHTML(x, open) {
-      const f = x.f;
-      return `<div class="folder${open ? " open" : ""}" id="fd-${f.id}" style="--fb:${x.pal[0]};--fi:${x.pal[1]};--col:${x.col}">
-        <button class="tab" type="button" aria-expanded="${open ? "true" : "false"}" aria-controls="fb-${f.id}">${tabShape}<span>${tx(f.tab || f.title)}</span></button>
-        <div class="fbody" id="fb-${f.id}"><div><div class="finner">
-          <span class="no">${esc(f.no)}</span><p class="sm">${tx(f.summary)}</p><span class="dt">${tx(f.date)}</span>
-          <button class="op" type="button" data-open="${f.id}">${u("open")}</button>
-        </div></div></div>
-      </div>`;
+    function workCard([id, kind, col], i) {
+      const x = byId(id), f = x.f;
+      const cover = f.big ? [f.big, f.bigNote] : COVER[id] || [f.title, ""];
+      const cs = (f.links || []).find(l => /\.html$/.test(l.href));
+      return `<article class="card${i < 2 ? " wide" : ""}" style="--cc:${col}">
+        <button class="cover" type="button" data-open="${id}" aria-label="${tx(f.title)}">
+          <span class="cno">${String(i + 1).padStart(2, "0")}</span>
+          <span class="ckind">${tx(kind)}</span>
+          <span class="cbig">${tx(cover[0])}</span>
+          <span class="cnote">${tx(cover[1])}</span>
+        </button>
+        <div class="cbody">
+          <p class="meta">${tx(f.date)}${f.team ? ` · ${tx(f.team)}` : ""}</p>
+          <h3><button type="button" data-open="${id}">${tx(f.title)}</button></h3>
+          <p class="sum">${tx(f.summary)}</p>
+          ${f.tags ? `<ul class="tags">${f.tags.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+          <p class="acts"><button type="button" class="lk" data-open="${id}">${u("read")}</button>${cs ? `<a class="lk" href="${esc(cs.href)}">${u("caseStudy")}</a>` : ""}${(f.links || []).filter(l => /^https:\/\/github/.test(l.href)).map(l => `<a class="lk gh" href="${esc(l.href)}">GitHub ↗</a>`).join("")}</p>
+        </div>
+      </article>`;
     }
 
-    function panelHTML(s, i) {
-      const files = FILES.filter(x => x.si === i).map((x, j) => folderHTML(x, j === 0)).join("");
-      const stopHead = `<span class="k">${u("stop")} ${i + 1} · ${tx(s.when)}</span>
-        <h2>${tx(s.city)}</h2><p class="place">${tx(s.place)}</p><p class="intro">${tx(s.intro)}</p>`;
-      const head = i === 0
-        ? `<div class="head hello"><h1>${u("name")}</h1><p class="lede">${u("lede")}</p><p class="facts">${UI.facts[L()]}<br><a href="mailto:gyuhyeongkim412@gmail.com">gyuhyeongkim412@gmail.com</a> · <a href="https://github.com/Giana0412">GitHub</a> · <a href="https://www.linkedin.com/in/gyuhyeong-kim">LinkedIn</a></p>
-            <div class="feat">${FEAT.map(([id, note]) => `<button type="button" data-open="${id}"><b>${tx(byId(id).f.title)}</b><span>${esc(note[L()])}</span></button>`).join("")}</div>
-            <p class="howto">${u("howto")}</p></div>`
-        : `<div class="head">${stopHead}</div>`;
-      const lead = i === 0 ? `<div class="head stophead">${stopHead}</div>` : "";
-      return `<section class="panel" id="${s.id}" style="--c:var(--${s.lane})" aria-label="${tx(s.city)}">${head}<div class="stack">${lead}${files}</div></section>`;
+    function row(id) {
+      const f = byId(id).f;
+      return `<li><button type="button" class="row" data-open="${id}">
+        <span class="rdate">${tx(f.date)}</span>
+        <span class="rmain"><b>${tx(f.title)}</b>${f.team ? `<span>${tx(f.team)}</span>` : ""}</span>
+        <span class="rsum">${tx(f.summary)}</span>
+        <span class="rgo" aria-hidden="true">→</span>
+      </button></li>`;
     }
 
-    function endHTML() {
-      return `<section class="panel endp" id="contact" style="--c:var(--mute)" aria-label="${u("contact")}">
-        <div class="head"><span class="k">${u("end")}</span><h2>${u("contact")}</h2><p class="intro">${u("endIntro")}</p>
-          <p class="contact"><a href="mailto:gyuhyeongkim412@gmail.com">gyuhyeongkim412@gmail.com</a><br><a href="https://github.com/Giana0412">github.com/Giana0412</a><br><a href="https://www.linkedin.com/in/gyuhyeong-kim">linkedin.com/in/gyuhyeong-kim</a></p></div>
-        <dl class="skills">${SK.map(([a, b]) => `<div><dt>${tx(a)}</dt><dd>${tx(b)}</dd></div>`).join("")}</dl>
-      </section>`;
+    function routeHTML() {
+      return `<ol class="route">${R.map(s => `<li class="${s.next ? "nxt" : ""}" style="--c:var(--${s.lane})">
+        <span class="stop" aria-hidden="true"></span>
+        <b>${tx(s.city)}</b><span class="when">${s.next ? `${u("next")} · ` : ""}${tx(s.when)}</span>
+        <span class="rp">${tx(s.place)}</span>
+      </li>`).join("")}</ol>`;
     }
 
     function render() {
-      track.querySelectorAll(".panel").forEach(p => p.remove());
-      track.insertAdjacentHTML("beforeend", R.map(panelHTML).join("") + endHTML());
-      document.querySelector(".nm").textContent = UI.name[L()];
-      document.getElementById("to-contact").textContent = UI.contact[L()];
+      const lg = L();
+      document.title = `${UI.name[lg]} — ${lg === "ko" ? "포트폴리오" : "Portfolio"}`;
+      document.getElementById("nm").textContent = UI.name[lg];
+      document.getElementById("skip").textContent = UI.skip[lg];
+      document.getElementById("nav").innerHTML = UI.nav.map(([id, l]) => `<a href="#${id}">${tx(l)}</a>`).join("");
       const lt = document.getElementById("lang-toggle");
-      lt.textContent = UI.lang[L()];
-      lt.setAttribute("aria-label", L() === "ko" ? "View in English" : "한국어로 보기");
-      document.title = UI.name[L()];
-      document.getElementById("dots").innerHTML =
-        R.map((s, i) => `<li class="${s.next ? "dash" : ""}"><button type="button" data-go="${i}" style="--c:var(--${s.lane})" aria-label="${tx(s.city)}"></button></li>`).join("") +
-        `<li><button type="button" class="sq" data-go="${N - 1}" style="--c:var(--mute)" aria-label="${u("contact")}"></button></li>`;
-      drawRoute();
-      mark();
+      lt.textContent = UI.lang[lg];
+      lt.setAttribute("aria-label", lg === "ko" ? "View in English" : "한국어로 보기");
+
+      main.innerHTML = `
+      <section class="hero" id="top">
+        <p class="eyebrow">${u("eyebrow")}</p>
+        <h1>${u("name")}</h1>
+        <p class="lede">${u("lede")}</p>
+        <p class="status"><i aria-hidden="true"></i>${u("status")}</p>
+        <p class="cta">
+          <a class="btn solid" href="#work">${u("seeWork")}</a>
+          <a class="btn" href="mailto:${EMAIL}">${EMAIL}</a>
+          <a class="btn" href="${GH}">GitHub ↗</a>
+          <a class="btn" href="${LI}">LinkedIn ↗</a>
+        </p>
+        <ul class="stats">${STATS.map(([id, a, b]) => `<li><button type="button" data-open="${id}"><b>${tx(a)}</b><span>${tx(b)}</span></button></li>`).join("")}</ul>
+      </section>
+
+      <section class="sec" id="work">
+        <header class="sh"><span class="sn">01</span><h2>${u("workH")}</h2><p>${u("workSub")}</p></header>
+        <div class="grid">${WORK.map(workCard).join("")}</div>
+        <h3 class="subh">${u("moreH")}</h3>
+        <ul class="rows">${MORE.map(row).join("")}</ul>
+      </section>
+
+      <section class="sec" id="experience">
+        <header class="sh"><span class="sn">02</span><h2>${u("expH")}</h2></header>
+        <ul class="rows">${EXP.map(row).join("")}</ul>
+      </section>
+
+      <section class="sec" id="about">
+        <header class="sh"><span class="sn">03</span><h2>${u("aboutH")}</h2></header>
+        <div class="about">
+          <p class="abp">${u("aboutP")}</p>
+          <div>
+            <h3 class="subh">${u("eduH")}</h3>
+            <ul class="rows compact">${EDU.map(row).join("")}</ul>
+          </div>
+        </div>
+        <h3 class="subh">${u("routeH")}</h3>
+        ${routeHTML()}
+        <h3 class="subh">${u("skillsH")}</h3>
+        <dl class="skills">${SK.map(([a, b]) => `<div><dt>${tx(a)}</dt><dd>${tx(b)}</dd></div>`).join("")}</dl>
+      </section>
+
+      <section class="sec contact" id="contact">
+        <header class="sh"><span class="sn">04</span></header>
+        <h2>${u("contactH")}</h2>
+        <p>${u("contactP")}</p>
+        <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
+        <p class="cta"><a class="btn" href="${GH}">github.com/Giana0412 ↗</a><a class="btn" href="${LI}">LinkedIn ↗</a></p>
+      </section>
+      <footer class="foot"><span>© 2026 ${u("name")}</span><a href="#top">↑ Top</a></footer>`;
+      spy();
     }
 
-    function drawRoute() {
-      const W = track.clientWidth, Hb = W <= 800 ? 130 : 150;
-      const gx = Math.max(W * 0.04, 16);
-      const ly = k => 26 + lanes.findIndex(l => l.k === k) * (Hb - 46) / (lanes.length - 1);
-      const sx = i => i * W + gx + 9;
-      let h = "";
-      for (let p = 0; p < N; p++) lanes.forEach(l => {
-        h += `<line class="lane" x1="${p * W}" x2="${(p + 1) * W}" y1="${ly(l.k)}" y2="${ly(l.k)}"/>`;
-      });
-      if (W > 800) for (let p = 0; p < N; p++) lanes.forEach(l => {
-        h += `<text class="lanelab" x="${(p + 1) * W - gx - 64}" y="${ly(l.k) - 5}" text-anchor="end">${esc(l[L()])}</text>`;
-      });
-      R.forEach((s, i) => {
-        const a = { x: sx(i), y: ly(s.lane) };
-        const b = i < R.length - 1 ? { x: sx(i + 1), y: ly(R[i + 1].lane) } : { x: sx(i) + W * 0.7, y: a.y };
-        const bend = a.x + W * 0.58, bend2 = a.x + W * 0.72;
-        const d = `M${a.x} ${a.y} H${bend} L${bend2} ${b.y} H${b.x}`;
-        const dashed = i === R.length - 1 || R[i + 1].next;
-        h += `<path class="${dashed ? "dash" : "seg"}" d="${d}" stroke="var(--${s.lane})"/>`;
-      });
-      R.forEach((s, i) => {
-        const x = sx(i), y = ly(s.lane);
-        h += `<circle cx="${x}" cy="${y}" r="9" stroke="var(--${s.lane})"/>`;
-        h += `<text x="${x + 18}" y="${y - 10}">${esc(s.city[L()].toUpperCase())} · ${esc(s.when[L()])}</text>`;
-      });
-      svg.setAttribute("width", N * W);
-      svg.setAttribute("height", Hb);
-      svg.setAttribute("viewBox", `0 0 ${N * W} ${Hb}`);
-      svg.innerHTML = h;
+    // highlight current section in the nav
+    let io;
+    function spy() {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+      }), { rootMargin: "-45% 0px -50% 0px" });
+      main.querySelectorAll(".sec").forEach(s => io.observe(s));
     }
 
-    // moving between stops
-    const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function go(i, instant) {
-      tgt = Math.max(0, Math.min(N - 1, i));
-      track.scrollTo({ left: tgt * track.clientWidth, behavior: instant || reduce() ? "auto" : "smooth" });
-      mark(tgt);
-    }
-    function mark(i = cur) {
-      document.querySelectorAll("#dots button").forEach(b => b.setAttribute("aria-current", +b.dataset.go === i ? "true" : "false"));
-      const nx = document.getElementById("next"), pv = document.getElementById("prev");
-      nx.hidden = i >= N - 1; pv.hidden = i <= 0;
-      const nextName = i + 1 < R.length ? R[i + 1].city[L()] : UI.contact[L()];
-      document.getElementById("next-label").textContent = `${UI.next[L()]} · ${nextName} →`;
-      nx.setAttribute("aria-label", `${UI.next[L()]}: ${nextName}`);
-    }
-    let settle;
-    track.addEventListener("scroll", () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== cur) { cur = i; mark(i); }
-      clearTimeout(settle);
-      settle = setTimeout(() => {
-        tgt = cur;
-        const id = cur < R.length ? R[cur].id : "contact";
-        if (document.getElementById("doc").hidden) history.replaceState(null, "", "#" + id);
-      }, 140);
-    }, { passive: true });
-
-    let hover;
-    const nextBtn = document.getElementById("next");
-    nextBtn.addEventListener("mouseenter", () => {
-      const step = () => { if (tgt < N - 1) { go(tgt + 1); hover = setTimeout(step, 1400); } };
-      hover = setTimeout(step, 260);
-    });
-    nextBtn.addEventListener("mouseleave", () => clearTimeout(hover));
-    nextBtn.addEventListener("click", () => { clearTimeout(hover); go(tgt + 1); });
-    document.getElementById("prev").addEventListener("click", () => go(tgt - 1));
-    document.getElementById("home").addEventListener("click", () => go(0));
-    document.getElementById("to-contact").addEventListener("click", () => go(N - 1));
-
-    // folders, dots, featured files
-    document.addEventListener("click", e => {
-      const g = e.target.closest("[data-go]");
-      if (g) return go(+g.dataset.go);
-      const o = e.target.closest("[data-open]");
-      if (o) return openDoc(o.dataset.open);
-      const tab = e.target.closest(".tab");
-      if (tab) {
-        const fd = tab.parentElement, open = !fd.classList.contains("open");
-        fd.classList.toggle("open", open);
-        tab.setAttribute("aria-expanded", open);
-      }
-    });
-
-    // document view
+    // detail drawer
     const doc = document.getElementById("doc");
     let lastFocus = null, openId = null;
     function openDoc(id) {
       const x = byId(id);
       if (!x) return;
-      const f = x.f, k = FILES.indexOf(x);
+      const f = x.f;
+      docList = workIds.includes(id) ? workIds : MORE.includes(id) ? MORE : EXP.includes(id) ? EXP : EDU.includes(id) ? EDU : [id];
+      const k = docList.indexOf(id), prev = docList[k - 1], next = docList[k + 1];
+      const w = WORK.find(a => a[0] === id);
       openId = id;
       if (doc.hidden) lastFocus = document.activeElement;
-      const secs = (f.sections || []).map(s => `<div class="sec"><h3>${tx(s.h)}</h3>${s.p ? `<p>${tx(s.p)}</p>` : ""}${s.li ? `<ul>${s.li.map(l => `<li>${tx(l)}</li>`).join("")}</ul>` : ""}</div>`).join("");
-      const prev = FILES[k - 1], next = FILES[k + 1];
-      doc.innerHTML = `<div class="sheet" style="--fb:${x.pal[0]};--fi:${x.pal[1]}">
-        <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
-        <article class="paper">
-          <span class="stamp">File № ${esc(f.no)}</span>
-          <h2 id="doc-title">${tx(f.title)}</h2>
-          <p class="lead">${tx(f.summary)}</p>
-          <div class="cols">
-            <dl class="notes">
-              <dt>${u("where")}</dt><dd>${tx(x.s.city)} · ${tx(x.s.place)}</dd>
-              <dt>${u("period")}</dt><dd>${tx(f.date)}</dd>
-              ${f.place ? `<dt>${L() === "ko" ? "장소" : "Place"}</dt><dd>${tx(f.place)}</dd>` : ""}
-              ${f.team ? `<dt>${u("ctx")}</dt><dd>${tx(f.team)}</dd>` : ""}
-            </dl>
-            <div>
-              ${f.big ? `<p class="big">${tx(f.big)}</p><p class="bign">${tx(f.bigNote)}</p>` : ""}
-              ${secs}
-              ${f.tags ? `<ul class="ptags">${f.tags.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-              ${f.links ? `<div class="plinks">${f.links.map(l => `<a href="${esc(l.href)}">${tx(l.label)}</a>`).join("")}</div>` : ""}
-              ${f.private ? `<p class="priv">${tx(f.private)}</p>` : ""}
-            </div>
-          </div>
-          <div class="dbar">
-            <button type="button" data-doc="${prev ? prev.f.id : ""}" ${prev ? "" : "disabled"}>${u("prevf")}</button>
-            <span>${k + 1} / ${FILES.length}</span>
-            <button type="button" data-doc="${next ? next.f.id : ""}" ${next ? "" : "disabled"}>${u("nextf")}</button>
-          </div>
-        </article>
-        <div class="spine" aria-hidden="true"><span>${tx(f.title)}</span></div>
-        <button class="close" type="button" id="doc-close">${u("close")}</button>
+      const secs = (f.sections || []).map(s => `<div class="dsec"><h3>${tx(s.h)}</h3>${s.p ? `<p>${tx(s.p)}</p>` : ""}${s.li ? `<ul>${s.li.map(l => `<li>${tx(l)}</li>`).join("")}</ul>` : ""}</div>`).join("");
+      doc.innerHTML = `<div class="sheet" style="--cc:${w ? w[2] : "var(--" + x.s.lane + ")"}">
+        <div class="dtop"><span class="dk">${w ? tx(w[1]) : tx(x.s.city)}</span><button class="close" type="button" id="doc-close">${u("close")} ✕</button></div>
+        <h2 id="doc-title">${tx(f.title)}</h2>
+        <p class="lead">${tx(f.summary)}</p>
+        ${f.big ? `<p class="big">${tx(f.big)}<span>${tx(f.bigNote)}</span></p>` : ""}
+        <dl class="notes">
+          <div><dt>${u("period")}</dt><dd>${tx(f.date)}</dd></div>
+          ${f.team ? `<div><dt>${u("ctx")}</dt><dd>${tx(f.team)}</dd></div>` : ""}
+          ${f.place ? `<div><dt>${u("place")}</dt><dd>${tx(f.place)}</dd></div>` : ""}
+        </dl>
+        ${secs}
+        ${f.tags ? `<ul class="tags">${f.tags.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+        ${f.links ? `<p class="dlinks">${f.links.map(l => `<a class="btn${/\.html$/.test(l.href) ? " solid" : ""}" href="${esc(l.href)}">${tx(l.label)}</a>`).join("")}</p>` : ""}
+        ${f.private ? `<p class="priv">${tx(f.private)}</p>` : ""}
+        ${docList.length > 1 ? `<div class="dbar">
+          <button type="button" data-doc="${prev || ""}" ${prev ? "" : "disabled"}>${u("prevf")}</button>
+          <span>${k + 1} / ${docList.length}</span>
+          <button type="button" data-doc="${next || ""}" ${next ? "" : "disabled"}>${u("nextf")}</button>
+        </div>` : ""}
       </div>`;
       doc.hidden = false;
-      doc.scrollTop = 0;
-      if (x.si !== cur) go(x.si, true);
+      document.body.classList.add("lock");
+      doc.querySelector(".sheet").scrollTop = 0;
       history.replaceState(null, "", "#" + id);
       document.getElementById("doc-close").focus();
     }
     function closeDoc() {
       doc.hidden = true; openId = null;
-      history.replaceState(null, "", "#" + (cur < R.length ? R[cur].id : "contact"));
+      document.body.classList.remove("lock");
+      history.replaceState(null, "", location.pathname);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     doc.addEventListener("click", e => {
-      if (e.target === doc || e.target.id === "doc-close") return closeDoc();
+      if (e.target === doc || e.target.closest("#doc-close")) return closeDoc();
       const d = e.target.closest("[data-doc]");
       if (d && d.dataset.doc) openDoc(d.dataset.doc);
     });
-
+    document.addEventListener("click", e => {
+      const o = e.target.closest("[data-open]");
+      if (o) openDoc(o.dataset.open);
+    });
     document.addEventListener("keydown", e => {
-      if (!doc.hidden) {
-        if (e.key === "Escape") closeDoc();
-        else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          const k = FILES.indexOf(byId(openId)) + (e.key === "ArrowRight" ? 1 : -1);
-          if (FILES[k]) openDoc(FILES[k].f.id);
-        }
-        return;
+      if (doc.hidden) return;
+      if (e.key === "Escape") closeDoc();
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const n = docList[docList.indexOf(openId) + (e.key === "ArrowRight" ? 1 : -1)];
+        if (n) openDoc(n);
+      } else if (e.key === "Tab") {
+        const fs = [...doc.querySelectorAll("a,button:not([disabled])")];
+        if (!fs.length) return;
+        if (e.shiftKey && document.activeElement === fs[0]) { e.preventDefault(); fs[fs.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === fs[fs.length - 1]) { e.preventDefault(); fs[0].focus(); }
       }
-      if (e.target.closest("input,textarea")) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go(tgt + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(tgt - 1); }
     });
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
       root.lang = L() === "ko" ? "en" : "ko";
       try { localStorage.setItem("lang", root.lang); } catch (e) {}
-      const keep = cur, od = openId;
+      const y = scrollY, od = openId;
       render();
-      track.scrollLeft = keep * track.clientWidth;
+      scrollTo(0, y);
       if (od) openDoc(od);
     });
 
-    const ro = new ResizeObserver(() => { drawRoute(); track.scrollLeft = cur * track.clientWidth; });
-    ro.observe(track);
-
     render();
+    // deep links: #section, #file-id, and old route-stop ids (→ About)
     const h = decodeURIComponent(location.hash.slice(1));
-    const si = R.findIndex(s => s.id === h);
-    if (si >= 0) go(si, true);
-    else if (h === "contact") go(N - 1, true);
+    if (h === "projects") document.getElementById("work").scrollIntoView();
+    else if (R.some(s => s.id === h)) document.getElementById("about").scrollIntoView();
     else if (byId(h)) openDoc(h);
   }
   </script>
