@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A wiki about me, kept by a model · Gyuhyeong Kim</title>
+  <meta name="description" content="Seven weeks of letting an LLM keep a wiki about me: where it went wrong, and which checks had to become code.">
+  <meta name="theme-color" content="#f3f0e8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../site.css?v=6">
+  <script>
+    try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../#writing"><span class="L-en">Gyuhyeong Kim</span><span class="L-ko">김규형</span></a>
+    <nav class="nav" aria-label="Back"><a href="../#writing"><span class="L-en">← All work</span><span class="L-ko">← 전체 작업</span></a></nav>
+    <button class="lang" id="lang-toggle" type="button"></button>
+  </header>
+
+  <main class="post">
+    <article class="L-en" lang="en">
+      <p class="pmeta">Notes · 30 Nov 2026 · personal wiki</p>
+      <h1>A wiki about me, kept by a model</h1>
+      <p class="pdek">Seven weeks of letting an LLM keep notes on me, and the checks I had to add</p>
+<p>Since 15 October 2026 I have kept a private wiki with one subject: me. What I did, how I work, how I describe myself to employers. I don't write the pages. I add sources (CVs, applications, meeting transcripts, chat exports, GitHub history), and an LLM agent (Claude Code) reads them and maintains the wiki, following Andrej Karpathy's LLM Wiki pattern. Seven weeks in, it holds 182 source summaries, 26 project pages and 21 trait pages across more than 440 commits. The writing was the easy part. The useful part was finding where a model keeping notes goes wrong, and which rules only held once they were code.</p>
+<h2>How it is set up</h2>
+<div class="tw"><table><thead><tr><th>Layer</th><th>What it holds</th><th>Who can change it</th></tr></thead><tbody><tr><td><code>raw/</code></td><td>Original sources, 215 files</td><td>Nobody. A hook blocks edits and deletes to committed files</td></tr><tr><td><code>wiki/</code></td><td>One page per source, trait, project, organization, analysis</td><td>The model</td></tr><tr><td>Schema</td><td>Page templates, rules, workflows (ingest, query, lint)</td><td>The model and I, together</td></tr></tbody></table></div>
+<p>The rules that matter most:</p>
+<ul><li><strong>Every claim links to a source.</strong> Quotes are word for word, with the raw line number.</li><li><strong>Observation and inference are kept apart.</strong> Anything interpreted starts with "Inference:" or sits in an Interpretation section.</li><li><strong>One source doesn't make a trait.</strong> Trait pages carry a confidence (low, medium, high) that rises only when the same behavior shows up in separate contexts, and they keep a section for counter-examples.</li><li><strong>Contradictions are kept, not overwritten.</strong> When a new source disagrees, the page records which source says what.</li></ul>
+<h2>What the checks caught</h2>
+<p><strong>Quotes drifted quietly.</strong> In early November an interviewer at an AI company suggested having a model with no context check the work. I tried it right away: a fresh agent got one finished source page and its raw file, and judged each claim. Of 33 claims, 26 were supported, 7 partly supported, 0 unsupported. All 7 were small rewordings. Typos inside quotation marks had been fixed, sentence endings changed, a word inside a quote swapped for a near-synonym, and two inferences written as fact. Nothing was invented, but text inside quotation marks was not what had been said. The session that wrote the page could not see this.</p>
+<p>Two changes followed. Every ingest now ends with that cross-check by a separate agent. And quotes became mechanical: a script attaches the raw line number to each quote, and lint compares them character by character. On the first day, 13 quotes on 6 pages were anchored and all matched. A later cross-check on a larger source found 56 of 68 claims supported, 5 partial, 0 unsupported (7 were out of scope); the fixes were five line ranges and one word, and a transcription error got flagged.</p>
+<p><strong>A teammate's real name had leaked.</strong> It turned up during a later ingest, on a page written earlier. Other people now appear only by role, and only as far as they explain the work with me.</p>
+<p><strong>Unattended runs may not read the instructions.</strong> A weekly content lint runs headless and writes a report of contradictions, stale claims and missing links. It never edits the wiki. To prove it actually loaded the schema, it has to print a check code that exists only in that file. The first run failed. When it ran twice, the two reports overlapped by only about half, so I read it as a list of hints rather than an audit. Of the 13 findings in the first report that passed the check, I applied 12 after checking each against the source.</p>
+<p><strong>Protection had to be code.</strong> "Never edit raw files" was a rule in the schema. Now a hook blocks edits and deletes to committed raw files but allows new ones, since a lost source can't be recovered and an extra file costs nothing. Its first version mistook <code>2&gt;/dev/null</code> for a write and blocked harmless reads; I fixed it and tested 12 cases.</p>
+<p><strong>A cheap filter was fine for ordering, not for discarding.</strong> I tried a judgment-only model to triage long chat logs before the main model reads them. The wording of its question swung the results: one version dropped 8 of the 18 quotes the wiki actually uses; the next kept 17 of 18 but filtered almost nothing. With a 0.85 threshold, on two work chats it cut 15–20% and missed about one useful quote each time. It now orders what to read first; it doesn't decide what to skip.</p>
+<h2>What I use it for</h2>
+<ul><li><strong>Applications.</strong> Each posting gets a fit analysis: eligibility, requirement by requirement with evidence, gaps. Drafts of cover letters and interview answers cite the pages they come from, and a separate check removes sentences with no source.</li><li><strong>Waiting on things.</strong> Anything awaiting a result carries a date marker, and the list shows up at the start of each session. Today 33 things are waiting.</li><li><strong>Writing like this.</strong> The <a href="alphaprobe-reread.html">AlphaProbe re-read</a> was written from the wiki's pages on that project.</li><li><strong>Seeing patterns I wouldn't write down.</strong> One of the high-confidence trait pages is a weakness: batching tasks and then forgetting dates. It is there because nine sources show it.</li></ul>
+<h2>Limits</h2>
+<ul><li><strong>The checker is the same kind of model as the writer.</strong> It has no context, but it may share blind spots.</li><li><strong>The sources are what I chose to add,</strong> and many are my own statements or applications. The wiki is a careful record of how I present myself, which is not the same as ground truth.</li><li><strong>No evals yet.</strong> I planned a golden set of questions with known answers to catch regressions when a new source overwrites an old fact. It isn't built.</li><li><strong>It stays private.</strong> It contains other people's messages, so I can't link it here.</li></ul>
+<p>The same pattern came first from work. During my internship I worked on a company knowledge wiki built this way: I designed and tested its sync, built its skills, and ran the company-wide onboarding. The idea of making an unattended agent prove it read its instructions came from the same job, after a setting there had been silently ignored.</p>
+
+    </article>
+    <article class="L-ko" lang="ko">
+      <p class="pmeta">노트 · 2026.11.30 · 개인 위키</p>
+      <h1>나에 대한 위키를 모델에게 맡겼다</h1>
+      <p class="pdek">LLM이 7주 동안 나를 기록하게 하면서 덧붙인 검사들</p>
+<p>2026년 10월 15일부터 주제가 하나뿐인 비공개 위키를 쓰고 있다. 주제는 나다. 무엇을 했는지, 어떻게 일하는지, 회사에 나를 어떻게 소개해 왔는지. 페이지는 내가 쓰지 않는다. 나는 소스(CV, 지원서, 회의 전사본, 채팅 기록, GitHub 이력)를 넣고, LLM 에이전트(Claude Code)가 읽고 정리한다. Andrej Karpathy의 LLM Wiki 패턴이다. 7주 동안 커밋 440여 개, 소스 요약 182개, 프로젝트 페이지 26개, 성향 페이지 21개가 쌓였다. 쓰는 일은 쉬웠다. 쓸모 있었던 건 모델이 기록할 때 어디서 틀리는지, 그리고 어떤 규칙은 코드가 되어야만 지켜지는지 알게 된 것이다.</p>
+<h2>구조</h2>
+<div class="tw"><table><thead><tr><th>층</th><th>담는 것</th><th>고칠 수 있는 쪽</th></tr></thead><tbody><tr><td><code>raw/</code></td><td>원본 소스 215개</td><td>아무도. 커밋된 파일의 수정·삭제를 훅이 막는다</td></tr><tr><td><code>wiki/</code></td><td>소스·성향·프로젝트·조직·분석마다 페이지 하나</td><td>모델</td></tr><tr><td>스키마</td><td>페이지 템플릿, 규칙, 작업 흐름(ingest, query, lint)</td><td>모델과 나</td></tr></tbody></table></div>
+<p>가장 중요한 규칙:</p>
+<ul><li><strong>모든 주장에 출처를 단다.</strong> 따옴표 인용은 원문 그대로, raw 줄 번호와 함께.</li><li><strong>관찰과 추론을 나눈다.</strong> 해석은 "추론:"으로 시작하거나 해석 절에만 쓴다.</li><li><strong>소스 하나로 성향을 단정하지 않는다.</strong> 성향 페이지에는 확신도(low, medium, high)가 있고, 같은 행동이 다른 맥락에서 반복돼야 올라간다. 반례 절도 따로 있다.</li><li><strong>모순은 지우지 않고 남긴다.</strong> 새 소스가 다른 말을 하면 어느 소스가 무엇을 주장하는지 적는다.</li></ul>
+<h2>검사가 잡은 것</h2>
+<p><strong>인용이 조용히 바뀌었다.</strong> 11월 초, AI 회사 면접관이 맥락 없는 모델에게 결과를 검증시켜 보라고 했다. 바로 해 봤다. 다 쓴 소스 페이지 하나와 그 원본만 받은 새 에이전트가 주장마다 판정했다. 주장 33개 중 뒷받침 26, 부분 7, 근거 없음 0. 부분 7개는 전부 작은 고쳐 쓰기였다. 따옴표 안의 오타를 고쳐 놓았고, 어미를 바꿨고, 따옴표 안 단어를 비슷한 말로 바꿨고, 추론 두 개를 사실처럼 썼다. 지어낸 사실은 없었지만 따옴표 안의 말이 실제로 한 말이 아니었다. 쓴 세션 안에서는 보이지 않는 오류다.</p>
+<p>두 가지를 바꿨다. 모든 ingest 끝에 별도 에이전트의 교차 검증을 넣었다. 그리고 인용을 기계적으로 만들었다. 스크립트가 인용마다 raw 줄 번호를 붙이고, lint가 글자 단위로 대조한다. 첫날 페이지 6개의 인용 13개에 위치를 붙였고 모두 원문과 같았다. 뒤에 더 큰 소스를 검증했을 때는 주장 68개 중 뒷받침 56, 부분 5, 근거 없음 0(범위 밖 7)이었고, 고친 건 줄 범위 다섯 곳과 단어 하나, 그리고 받아쓰기 오류 하나를 표시했다.</p>
+<p><strong>팀원 실명이 새어 있었다.</strong> 먼저 써 둔 페이지에서, 나중 ingest 도중에 발견했다. 이제 다른 사람은 역할로만, 나와의 협업을 설명하는 만큼만 적는다.</p>
+<p><strong>무인 실행은 지침을 안 읽을 수 있다.</strong> 주 1회 내용 lint가 사람 없이 돌면서 모순, 낡은 주장, 빠진 링크를 보고서로만 남긴다. 위키는 고치지 않는다. 스키마를 실제로 읽었다는 증거로, 그 파일에만 있는 확인 코드를 보고서 첫 줄에 적게 했다. 첫 실행은 실패했다. 두 번 돌렸을 때 지적이 절반 정도만 겹쳐서, 전수 검사가 아니라 힌트 목록으로 읽는다. 확인 코드를 통과한 첫 보고서의 지적 13개 중 원문을 확인하고 12개를 반영했다.</p>
+<p><strong>보호는 코드여야 했다.</strong> "raw 파일은 고치지 않는다"는 원래 스키마의 문장이었다. 지금은 훅이 커밋된 raw 파일의 수정·삭제를 막고, 새 파일은 허용한다. 잃어버린 원본은 되살릴 수 없지만 파일 하나 더 생기는 건 비용이 없어서다. 첫 버전은 <code>2&gt;/dev/null</code>을 쓰기로 오인해 멀쩡한 읽기를 막았다. 고치고 12가지 경우로 시험했다.</p>
+<p><strong>싼 필터는 순서 정하기에는 쓸 만했고 버리기에는 아니었다.</strong> 긴 채팅 기록을 본 모델이 읽기 전에 판단 전용 모델로 거르는 걸 시험했다. 질문 문장 하나에 결과가 크게 흔들렸다. 한 판은 위키가 실제로 쓰는 인용 18개 중 8개를 버렸고, 다음 판은 17개를 남겼지만 거의 아무것도 거르지 않았다. 기준 0.85에서 업무 대화 두 개가 15~20% 줄었고, 쓸 만한 인용을 매번 한 개쯤 놓쳤다. 지금은 무엇부터 읽을지만 정하고, 무엇을 건너뛸지는 정하지 않는다.</p>
+<h2>어디에 쓰나</h2>
+<ul><li><strong>지원.</strong> 공고마다 적합도 분석을 만든다. 자격, 요건별 근거, 빈 곳. 커버레터와 면접 답변 초안은 근거 페이지를 달고, 별도 검사가 출처 없는 문장을 뺀다.</li><li><strong>기다리는 일.</strong> 결과를 기다리는 일에는 날짜 표시를 달고, 세션을 시작할 때마다 목록이 뜬다. 오늘 기다리는 일은 33개다.</li><li><strong>이런 글.</strong> <a href="alphaprobe-reread.html">알파프로브 다시 읽기</a>는 그 프로젝트의 위키 페이지에서 썼다.</li><li><strong>스스로는 안 적었을 패턴.</strong> 확신도 high인 성향 페이지 중 하나가 약점이다. 일을 몰아서 넘기다가 날짜를 놓치는 것. 소스 아홉 개에서 보여서 거기 있다.</li></ul>
+<h2>한계</h2>
+<ul><li><strong>검사하는 쪽도 쓰는 쪽과 같은 종류의 모델이다.</strong> 맥락은 없지만 같은 맹점이 있을 수 있다.</li><li><strong>소스는 내가 고른 것이다.</strong> 상당수가 내 진술이거나 지원서다. 이 위키는 내가 나를 어떻게 보여 왔는지에 대한 꼼꼼한 기록이지, 그 자체로 사실은 아니다.</li><li><strong>평가(eval)는 아직 없다.</strong> 답을 아는 질문 세트를 만들어 새 소스가 옛 사실을 덮을 때 회귀를 잡을 계획이었지만 만들지 않았다.</li><li><strong>비공개로 둔다.</strong> 다른 사람의 메시지가 들어 있어서 여기 링크할 수 없다.</li></ul>
+<p>이 패턴은 일에서 먼저 썼다. 인턴 때 같은 방식의 회사 지식 위키에서 동기화를 설계·검증하고, 스킬을 만들고, 전사 온보딩을 진행했다. 무인 에이전트가 지침을 읽었는지 증명하게 하는 것도 같은 회사에서 설정이 조용히 무시됐던 일에서 나왔다.</p>
+
+    </article>
+    <p class="pfoot"><a href="alphaprobe-reread.html"><span class="L-en">Related: AlphaProbe, re-read</span><span class="L-ko">이어서: 알파프로브 다시 읽기</span></a><a href="../#writing"><span class="L-en">Back to the portfolio ↑</span><span class="L-ko">포트폴리오로 ↑</span></a></p>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, b = document.getElementById("lang-toggle");
+      function set() {
+        var ko = root.lang === "ko";
+        b.textContent = ko ? "EN" : "KR";
+        b.setAttribute("aria-label", ko ? "View in English" : "한국어로 보기");
+        document.title = ko ? "나에 대한 위키를 모델에게 맡겼다 · 김규형" : "A wiki about me, kept by a model · Gyuhyeong Kim";
+      }
+      b.addEventListener("click", function () {
+        root.lang = root.lang === "ko" ? "en" : "ko";
+        try { localStorage.setItem("lang", root.lang); } catch (e) {}
+        set();
+      });
+      set();
+    })();
+  </script>
+</body>
+</html>
