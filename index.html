@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js?v=9"></script>
+  <script src="data.js?v=10"></script>
   <script>
   {
     const root = document.documentElement;
@@ -54,7 +54,6 @@
       workH: t("Selected work", "대표 작업"),
       moreH: t("Smaller things", "작은 작업"),
       contH: t("Contests", "공모전·대회"),
-      contSub: t("Competitions I've entered, with the result whether I won or not. In the team contests, I designed the slide decks.", "나간 공모전과 대회를 결과와 함께 모았습니다. 팀 공모전의 장표는 제가 디자인했습니다."),
       writeH: t("Writing", "글"),
       prinH: t("How I work", "일하는 방식"),
       prinSub: t("Four habits that show up in almost everything below. Each comes with the work it came from.", "아래 작업 거의 모두에 나타나는 네 가지 습관. 각각 어디서 나왔는지 함께 적었습니다."),
@@ -200,7 +199,6 @@
 
       <section class="sec" id="contests">
         <h2 class="sh rv"><span>${u("contH")}</span><small>${CONT.length}</small></h2>
-        <p class="lede rv">${u("contSub")}</p>
         <ul class="rows">${CONT.map(crow).join("")}</ul>
       </section>
 
