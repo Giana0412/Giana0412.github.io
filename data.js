@@ -1,5 +1,6 @@
 // Every stop on the route and the files kept there. Text is {en, ko}.
 const t = (en, ko) => ({ en, ko: ko ?? en });
+const im = (f, en, ko) => ({ src: "img/contests/" + f, cap: t(en, ko) });
 
 window.ROUTE = [
   {
@@ -68,7 +69,9 @@ window.ROUTE = [
         summary: t("Five-week program. Contributed to the Mid-Year 2025 Strategy Outlook Report.", "5주 프로그램. Mid-Year 2025 Strategy Outlook Report 작성에 참여했습니다.") },
       { id: "kriss", no: "H-04", title: t("KRISS finance society", "KRISS 금융 학회"), date: t("2023 – 2025", "2023 – 2025"),
         team: t("Member; Management Team Feb – Nov 2025", "회원, 운영진 2025.02 – 11"),
-        summary: t("HKUST KSA Research & Investment Strategy Society. In Fall 2025 ran recruiting interviews, dues and budget, career sessions and the final presentation.", "HKUST 한인학생회 금융 학회. 2025 가을 신입 면접, 회비·예산, 커리어세션, 학기말 파이널 발표를 맡았습니다.") },
+        summary: t("HKUST KSA Research & Investment Strategy Society. In Fall 2025 ran recruiting interviews, dues and budget, career sessions and the final presentation.", "HKUST 한인학생회 금융 학회. 2025 가을 신입 면접, 회비·예산, 커리어세션, 학기말 파이널 발표를 맡았습니다."),
+        sections: [{ h: t("Design", "디자인"), p: t("I made the society's card news and event posters.", "학회 카드뉴스와 행사 포스터를 만들었습니다.") }],
+        shots: [im("kriss-1.jpg", "Poster: Spring 2025 mid-term presentation", "포스터: 2025 봄 중간발표"), im("kriss-2.jpg", "Poster: Fall 2025 orientation", "포스터: 2025 가을 오리엔테이션")] },
       { id: "igem", no: "H-05", title: t("HKUST iGEM team", "HKUST iGEM 팀"), date: t("Jan – Oct 2025", "2025.01 – 10"),
         team: t("Team member, Treasurer", "팀원, 재무 담당"),
         summary: t("Synthetic biology project recovering cadmium from sewage-sludge ash. Minutes, team wiki and logo, cadmium research, and the budget.", "하수 슬러지 소각재에서 카드뮴을 회수하는 합성생물학 프로젝트. 서기, 팀 위키와 로고, 카드뮴 조사, 예산 관리.") },
@@ -229,8 +232,13 @@ window.SKILLS = [
 ];
 
 // Contests and competitions not shown elsewhere. shots = slides I designed (img/contests/).
-const im = (f, en, ko) => ({ src: "img/contests/" + f, cap: t(en, ko) });
 window.CONTESTS = [
+  // not a contest: listed under Smaller things, kept here for its poster
+  { id: "zepeto", no: "X-01", title: t("ZEPETO review analysis", "제페토 리뷰 분석"), date: t("May 2026", "2026.05"),
+    team: t("Personal project", "개인 프로젝트"),
+    summary: t("500 Google Play reviews (Korea and global): sentiment, complaint categories and a Korea vs global comparison. Monetisation and ads made up about 40% of negative reviews.", "구글 플레이 리뷰 500건(한국·글로벌)으로 감성, 불만 유형, 한국과 글로벌 비교를 분석했습니다. 부정 리뷰의 약 40%가 수익화·광고였습니다."),
+    tags: ["Python", "pandas", "google-play-scraper"],
+    shots: [im("zepeto-1.jpg", "Analysis poster", "분석 포스터")] },
   { id: "langchain", no: "C-10", title: t("“Gyeot”, a go-between agent for parents and children", "곁 — 부모와 자식 사이 안부 에이전트"), date: t("Dec 2026", "2026.12"),
     team: t("LangChain Personal Agent Hackathon, solo", "LangChain Personal Agent Hackathon, 1인 팀"), result: t("Result 24 Dec", "12.24 발표"),
     summary: t("An agent that checks in with a parent who lives far away every day, and tells the child only when unusual signs (meals, sleep, repeated questions) last several days.", "멀리 사는 부모님과 매일 안부를 주고받고, 식사·잠·같은 질문 반복 같은 신호가 며칠 이어질 때만 자식에게 알리는 에이전트."),
@@ -255,7 +263,10 @@ window.CONTESTS = [
     summary: t("Families follow a traveller's check-in, boarding, landing and baggage through app alerts. Location is never shared, and tracking ends at landing.", "가족이 탑승객의 체크인·탑승·착륙·수하물 단계를 앱 알림으로 따라가는 서비스. 위치는 공유하지 않고 착륙하면 끝납니다."),
     sections: [{ h: t("My part", "내 몫"), li: [
       t("Ran the team's meetings from day two: agendas, recorded calls, minutes with owners and deadlines.", "둘째 날부터 회의 운영: 안건, 녹음, 담당·기한이 붙은 회의록."),
-      t("Pricing and the group plan, with rules against abuse; the numbers on slides 13–17.", "요금과 단체 요금제, 악용 방지 규칙. 덱 13–17장의 숫자.") ] }] },
+      t("Pricing and the group plan, with rules against abuse; the numbers on slides 13–17.", "요금과 단체 요금제, 악용 방지 규칙. 덱 13–17장의 숫자.") ] }],
+    shots: [im("cathay-1.jpg", "Team deck: cover", "팀 덱: 표지"), im("cathay-2.jpg", "Team deck: the solution", "팀 덱: 해결책"),
+      im("cathay-3.jpg", "My part: how Guardian creates value", "내 파트: Guardian이 만드는 가치"), im("cathay-4.jpg", "My part: three-year member target", "내 파트: 3년 회원 목표"),
+      im("cathay-5.jpg", "My part: payback by 2030", "내 파트: 2030년 회수"), im("cathay-6.jpg", "One-pager", "원페이저")] },
   { id: "db", no: "C-05", title: t("Elastic Care, parametric care insurance", "Elastic Care — 파라메트릭 간병보험"), date: t("Jun 2026", "2026.06"),
     team: t("16th DB Insurance & Finance Contest, team IT-DA", "제16회 DB 보험금융공모전, 팀 잇다"), result: t("Entered (74-slide plan)", "참가(1차 기획안 74장)"),
     summary: t("Detect the golden time of frailty with AI and pay out before care is needed, linked to a time-bank for mutual help.", "AI로 노쇠 골든타임을 감지해 간병이 필요해지기 전에 지급하고, 상호부조 타임뱅크와 연결하는 간병보험."),
@@ -267,9 +278,10 @@ window.CONTESTS = [
     sections: [{ h: t("My part", "내 몫"), p: t("Service design and the UI: the three-step post-rejection flow and a six-step credit ladder dashboard. I designed the whole deck myself.", "서비스 디자인과 화면: 거절 직후 3단 흐름과 6단계 신용 사다리 대시보드. 장표는 전부 제가 만들었습니다.") }],
     shots: [im("hana-1.jpg", "Cover", "표지"), im("hana-2.jpg", "Problem definition", "문제 정의"), im("hana-3.jpg", "Day-0 UI after rejection", "거절 직후 화면"), im("hana-4.jpg", "Credit ladder roadmap", "신용 사다리")] },
   { id: "aifrenz", no: "C-03", title: t("Poster: committee-style multi-agent valuation", "포스터: 위원회형 멀티에이전트 가치평가"), date: t("2026", "2026"),
-    team: t("5th AiFrenz conference, first author", "제5차 실용인공지능학회, 제1저자"), result: t("Poster presentation", "포스터 발표"),
+    team: t("AAiCON 2026 (Applied AI conference), first author", "AAiCON 2026(실용인공지능학회), 제1저자"), result: t("Poster presentation", "포스터 발표"),
     summary: t("Abstract on evaluating deep-tech listed companies with a committee of LLM agents, and a metric (GAA) for whether evidence matches each agent's contribution.", "LLM 에이전트 위원회로 딥테크 상장기업을 평가하고, 근거와 기여도가 맞는지 보는 지표(GAA)를 설계·검증한 초록."),
-    sections: [{ h: t("Project", "프로젝트"), p: t("Built on AlphaProbe, the bootcamp team project listed under Selected work.", "대표 작업의 알파프로브(부트캠프 팀 프로젝트)를 바탕으로 썼습니다.") }] },
+    sections: [{ h: t("Project", "프로젝트"), p: t("Built on AlphaProbe, the bootcamp team project listed under Selected work.", "대표 작업의 알파프로브(부트캠프 팀 프로젝트)를 바탕으로 썼습니다.") }],
+    shots: [im("aifrenz-1.jpg", "Conference poster (90 × 120 cm)", "학회 포스터(90 × 120 cm)")] },
   { id: "hanwha", no: "C-02", title: t("From pay-out to investment: healthcare incentive insurance", "보상을 넘어 투자로 — 헬스케어 인센티브 보험"), date: t("Dec 2025", "2025.12"),
     team: t("Hanwha Life Future Talent Contest, team of 2", "한화생명 Future Talent Contest, 2인 팀"), result: t("Entered", "참가"),
     summary: t("Turn protection insurance into a data-based health incentive model: a data lake, exercise recommendations, sensor-verified activity and a partner API.", "보장성 보험을 데이터 기반 건강 인센티브 모델로: 데이터 레이크, 맞춤 운동 추천, 센서로 인증하는 활동, 제휴사 API."),
