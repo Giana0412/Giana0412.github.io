@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js?v=13"></script>
+  <script src="data.js?v=14"></script>
   <script>
   {
     const root = document.documentElement;
@@ -120,22 +120,22 @@
 
     // Principles, each with evidence taken from data.js
     const PRIN = [
-      [t("The model proposes. Code decides.", "LLM이 쓴 숫자는 코드로 확인합니다"),
+      [t("The model proposes. Code decides.", "LLM이 쓴 숫자는 코드로 확인"),
        t("LLMs write the prose; rules and code own the numbers and decide what gets written.", "문장은 LLM에게 맡겨도, 숫자와 데이터 반영 여부는 규칙과 코드로 정합니다."),
        [["pipeline", t("LLM only proposes; code checks before anything is written", "LLM 결과를 DB에 넣기 전에 코드로 검사")],
         ["aurora", t("AI text citing numbers the engine didn't produce is discarded", "계산 결과에 없는 숫자를 쓴 AI 문안은 사용하지 않음")],
         ["mirae", t("Code fixes evidence and numbers; the LLM only writes", "근거와 숫자는 코드로 뽑고, 문장만 LLM이 작성")]]],
-      [t("Not done until it's checked.", "실제 데이터로 여러 번 돌려 본 뒤에 완료로 봅니다"),
+      [t("Not done until it's checked.", "실제 데이터로 여러 번 돌려 본 뒤에 완료로 봄"),
        t("\"It works\" means it ran cleanly, more than once, on real data.", "한 번 성공한 것으로 끝내지 않고, 실제 데이터에서 오류 없이 반복해서 도는지 확인합니다."),
        [["pipeline", t("Done only after several clean days in a row", "며칠 연속 정상으로 돈 뒤에 완료 처리")],
         ["aurora", t("63 golden tests; source files pinned by hash", "정답을 고정한 테스트 63개, 원본 파일 변경 감지")],
         ["mirae", t("Rebuilt a teammate's branch from scratch before submitting", "제출 전에 팀원 코드를 처음부터 다시 빌드해 확인")]]],
-      [t("Report it as it is.", "있는 그대로 보고한다."),
+      [t("Report it as it is.", "결과가 기대보다 약해도 그대로 공유"),
        t("When a result is weaker than hoped, I say so and fix the method.", "결과가 기대보다 약하면 그대로 공유하고, 방법을 바꿉니다."),
        [["wiki", t("Reported the rules changed judgment only on company-specific questions", "규칙이 일부 문항에서만 효과가 있었다고 공유")],
         ["quant", t("Tested nine signals, eight came back negative; demoted my own rankings to information only", "신호 9개 중 8개가 효과 없음, 브리핑 순위를 참고용으로 변경")],
         ["alphaprobe", t("Flagged look-ahead bias and added a date cut-off", "미래 데이터가 섞이는 문제(look-ahead bias)를 찾아 수정")]]],
-      [t("Leave a system behind.", "제가 빠져도 이어서 쓸 수 있게 남깁니다"),
+      [t("Leave a system behind.", "내가 빠져도 이어서 쓸 수 있게 남김"),
        t("Wikis, decision logs and hand-over documents, so the work keeps running without me.", "팀 위키, 결정 기록, 인계 문서를 만들어 두는 편입니다."),
        [["wiki", t("Proposed and prototyped an LLM-maintained team wiki", "LLM이 관리하는 팀 위키를 제안하고 시제품 제작")],
         ["pipeline", t("Wrote the operations hand-over document", "운영 인계 문서 작성")],
