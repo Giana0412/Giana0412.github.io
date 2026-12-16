@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
   <script>
     try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
   </script>
@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js?v=7"></script>
+  <script src="data.js?v=8"></script>
   <script>
   {
     const root = document.documentElement;
@@ -42,7 +42,7 @@
     const UI = {
       name: t("Gyuhyeong Kim", "김규형"),
       skip: t("Skip to work", "작업으로 건너뛰기"),
-      nav: [["work", t("Work", "작업")], ["writing", t("Writing", "글")], ["principles", t("How I work", "일하는 방식")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
+      nav: [["work", t("Work", "작업")], ["contests", t("Contests", "공모전")], ["writing", t("Writing", "글")], ["principles", t("How I work", "일하는 방식")], ["about", t("About", "소개")], ["contact", t("Contact", "연락")]],
       lang: t("KR", "EN"),
       hiTail: t(", I'm Giana.", ", 김규형입니다."),
       head: t("I turn repetitive work into AI agents and automation, <em>and make sure every number can be checked.</em>",
@@ -53,6 +53,8 @@
       local: t("Hong Kong", "홍콩"),
       workH: t("Selected work", "대표 작업"),
       moreH: t("Smaller things", "작은 작업"),
+      contH: t("Contests", "공모전·대회"),
+      contSub: t("Competitions I've entered, with the result whether I won or not. In the team contests, I designed the slide decks.", "나간 공모전과 대회를 결과와 함께 모았습니다. 팀 공모전의 장표는 제가 디자인했습니다."),
       writeH: t("Writing", "글"),
       prinH: t("How I work", "일하는 방식"),
       prinSub: t("Four habits that show up in almost everything below. Each comes with the work it came from.", "아래 작업 거의 모두에 나타나는 네 가지 습관. 각각 어디서 나왔는지 함께 적었습니다."),
@@ -86,6 +88,12 @@
       ["wiki", t("Internship", "인턴십"), t("Rules enforced in code", "코드로 강제한 규칙")]
     ];
     const MORE = ["jungo", "backtest", "airbnb"];
+    // Contests, newest first: id, result (results for new entries live in data.js)
+    const CONT = [["langchain"], ["bemyagent"], ["kwater"], ["hana-sec"],
+      ["aurora", t("Top 10% of 2,916", "2,916명 중 상위 10%")], ["bloomberg", t("8th in Hong Kong", "홍콩 8위")],
+      ["cathay"], ["breathin", t("Submitted", "제출")], ["mirae", t("Submitted", "제출")],
+      ["db"], ["hana-youth"], ["aifrenz"], ["hanwha"], ["hsbc"]];
+    const contIds = CONT.map(c => c[0]);
     // Writing: [href, date, title, one line]
     const POSTS = [
       ["writing/oao-internship.html", t("Nov 2026", "2026.11"), t("Four months at OAO", "OAO에서의 넉 달"),
@@ -126,6 +134,7 @@
 
     const FILES = [];
     R.forEach(s => s.files.forEach(f => FILES.push({ f, s })));
+    (window.CONTESTS || []).forEach(f => FILES.push({ f, s: { city: t("Contests", "공모전") } }));
     const byId = id => FILES.find(x => x.f.id === id);
     const workIds = WORK.map(w => w[0]);
     const yr = f => { const m = tx(f.date).match(/20\d\d/g); return m ? m[m.length - 1] : ""; };
@@ -148,6 +157,15 @@
         <span class="rd">${tx(f.date)}</span>
         <span class="rm"><b>${tx(f.title)}</b>${f.team ? `<span>${tx(f.team)}</span>` : ""}</span>
         <span class="rg" aria-hidden="true">↗</span>
+      </button></li>`;
+    }
+
+    function crow([id, res]) {
+      const f = byId(id).f, r = res || f.result, n = f.shots ? f.shots.length : 0;
+      return `<li class="rv"><button type="button" class="row crow" data-open="${id}">
+        <span class="rd">${tx(f.date)}</span>
+        <span class="rm"><b>${tx(f.title)}</b><span>${tx(f.team)}</span></span>
+        <span class="cr">${tx(r)}${n ? `<i>${L() === "ko" ? `장표 ${n}` : `${n} slides`}</i>` : ""}</span>
       </button></li>`;
     }
 
@@ -178,6 +196,12 @@
         <ol class="wlist">${WORK.map(workRow).join("")}</ol>
         <h3 class="subh rv">${u("moreH")}</h3>
         <ul class="rows">${MORE.map(row).join("")}</ul>
+      </section>
+
+      <section class="sec" id="contests">
+        <h2 class="sh rv"><span>${u("contH")}</span><small>${CONT.length}</small></h2>
+        <p class="lede rv">${u("contSub")}</p>
+        <ul class="rows">${CONT.map(crow).join("")}</ul>
       </section>
 
       <section class="sec" id="writing">
@@ -287,7 +311,7 @@
       if (!x) return;
       const f = x.f;
       peek.classList.remove("on");
-      docList = workIds.includes(id) ? workIds : MORE.includes(id) ? MORE : EXP.includes(id) ? EXP : EDU.includes(id) ? EDU : [id];
+      docList = workIds.includes(id) ? workIds : contIds.includes(id) && !byId(id).s.files ? contIds : MORE.includes(id) ? MORE : EXP.includes(id) ? EXP : EDU.includes(id) ? EDU : [id];
       const k = docList.indexOf(id), prev = docList[k - 1], next = docList[k + 1];
       const w = WORK.find(a => a[0] === id);
       openId = id;
@@ -304,6 +328,7 @@
           ${f.place ? `<div><dt>${u("place")}</dt><dd>${tx(f.place)}</dd></div>` : ""}
         </dl>
         ${secs}
+        ${f.shots ? `<div class="shots">${f.shots.map(sh => `<figure><a href="${esc(sh.src)}" target="_blank" rel="noopener"><img src="${esc(sh.src)}" alt="${tx(sh.cap)}" loading="lazy"></a><figcaption>${tx(sh.cap)}</figcaption></figure>`).join("")}</div>` : ""}
         ${f.tags ? `<p class="tags">${f.tags.map(esc).join(" · ")}</p>` : ""}
         ${f.links ? `<p class="dlinks">${f.links.map(l => `<a href="${esc(l.href)}">${tx(l.label)} ↗</a>`).join("")}</p>` : ""}
         ${f.private ? `<p class="priv">${tx(f.private)}</p>` : ""}

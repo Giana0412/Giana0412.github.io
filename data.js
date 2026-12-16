@@ -227,3 +227,57 @@ window.SKILLS = [
   [t("Product", "기획"), t("Feature specs, user flows, reward and pricing design, meeting facilitation and written decision records, Figma, Canva", "기능명세서, 유저 플로우, 보상·가격 설계, 회의 진행과 결정 기록, Figma, Canva")],
   [t("Languages", "언어"), t("Korean (native), English (TOEIC 910), French (DELF B2), Chinese (basic)", "한국어(모국어), 영어(TOEIC 910), 프랑스어(DELF B2), 중국어(기초)")]
 ];
+
+// Contests and competitions not shown elsewhere. shots = slides I designed (img/contests/).
+const im = (f, en, ko) => ({ src: "img/contests/" + f, cap: t(en, ko) });
+window.CONTESTS = [
+  { id: "langchain", no: "C-10", title: t("“Gyeot”, a go-between agent for parents and children", "곁 — 부모와 자식 사이 안부 에이전트"), date: t("Dec 2026", "2026.12"),
+    team: t("LangChain Personal Agent Hackathon, solo", "LangChain Personal Agent Hackathon, 1인 팀"), result: t("Result 24 Dec", "12.24 발표"),
+    summary: t("An agent that checks in with a parent who lives far away every day, and tells the child only when unusual signs (meals, sleep, repeated questions) last several days.", "멀리 사는 부모님과 매일 안부를 주고받고, 식사·잠·같은 질문 반복 같은 신호가 며칠 이어질 때만 자식에게 알리는 에이전트."),
+    sections: [{ h: t("My part", "내 몫"), p: t("Chose the theme, turned the concept from one-way monitoring into a go-between for two people who hide things from each other, set the data rule (fully synthetic, because the repo is public) and chose the models. Two Claude Code sessions did the implementation and experiments.", "주제를 정하고, 한쪽 감시에서 서로 숨기는 두 사람 사이의 중계자로 컨셉을 바꿨습니다. 공개 저장소라 데이터는 전부 지어내기로 했고 모델을 골랐습니다. 구현과 실험은 Claude Code 세션 두 개가 나눠 했습니다.") }] },
+  { id: "bemyagent", no: "C-09", title: t("Family-event assistant", "경조사 비서"), date: t("Dec 2026", "2026.12"),
+    team: t("Be My Agent contest (Kakao), solo", "Be My Agent 공모전(카카오), 개인"), result: t("Result 21 Dec", "12.21 발표"),
+    summary: t("Paste a wedding or funeral notice; the agent pulls out date and place, then suggests an amount and a card message from your give-and-take ledger and per-relationship rules.", "청첩장·부고 문자를 붙여 넣으면 일정·장소를 뽑고, 주고받은 장부와 관계별 금액 규칙으로 금액과 봉투·인사 문구를 제안하는 에이전트."),
+    sections: [{ h: t("My part", "내 몫"), p: t("Interviewed six people, cut the human decisions down to three (attend, final amount, approve transfer), and set the amount rules and features. Claude wrote the rule code and built the demo.", "6명을 인터뷰하고, 사람이 내릴 결정을 참석·최종 금액·송금 승인 셋으로 줄였습니다. 금액 규칙과 기능은 제가 정했고, 규칙 코드와 시연은 Claude가 만들었습니다.") }] },
+  { id: "kwater", no: "C-08", title: t("Site-photo hazard agent", "현장 사진 위험요인 에이전트"), date: t("Nov – Dec 2026", "2026.11 – 12"),
+    team: t("5th K-water AI Competition, solo", "제5회 K-water AI 경진대회, 개인"), result: t("154th of 652 (public)", "652팀 중 154위(Public)"),
+    summary: t("From a construction-site photo, classify the hazard and write the evidence, prevention steps and legal source. 70% of the score is Macro F1.", "현장 사진에서 위험 유형을 분류하고 근거·예방수칙·법령 출처를 쓰는 과제. 점수의 70%가 Macro F1."),
+    sections: [{ h: t("How I worked", "일한 방식"), li: [
+      t("Changed one thing per submission and wrote down beforehand how I'd read the result.", "제출마다 한 가지만 바꾸고, 결과를 어떻게 읽을지 미리 적었습니다."),
+      t("A diagnostic submission with empty text split the score and showed classification was the bottleneck.", "글을 비운 진단 제출로 점수를 나눠, 고칠 곳이 분류라는 걸 확인했습니다."),
+      t("Trained on Colab and RunPod with Claude Code; final public score 63.81.", "Colab과 RunPod에서 Claude Code와 함께 학습, 최종 Public 63.81.") ] }] },
+  { id: "hana-sec", no: "C-07", title: t("Loss preview before you order", "주문 전 손실 미리보기"), date: t("Nov 2026", "2026.11"),
+    team: t("Hana Securities youth finance idea contest, solo", "하나증권 청년 금융아이디어 공모전, 개인"), result: t("Not selected", "미선정"),
+    summary: t("Before a risky order, show in won what the worst past month would do to this order.", "위험한 주문 직전에, 과거 최악의 한 달이 다시 오면 이 주문이 얼마를 잃는지 원화로 보여 주는 기능."),
+    sections: [{ h: t("Where it came from", "출발점"), p: t("The calculation is my own VaR and stress-test work, rewritten for beginners. I disclosed which parts AI drafted.", "계산은 제가 만든 VaR·스트레스 테스트를 입문자 말로 바꾼 것입니다. AI가 쓴 부분은 기획서에 밝혔습니다.") }] },
+  { id: "cathay", no: "C-06", title: t("Cathay Guardian"), date: t("Sep – Oct 2026", "2026.09 – 10"),
+    team: t("Cathay Hackathon 2026, team of 5", "Cathay Hackathon 2026, 5인 팀"), result: t("Did not reach the final", "본선 진출 못 함"),
+    summary: t("Families follow a traveller's check-in, boarding, landing and baggage through app alerts. Location is never shared, and tracking ends at landing.", "가족이 탑승객의 체크인·탑승·착륙·수하물 단계를 앱 알림으로 따라가는 서비스. 위치는 공유하지 않고 착륙하면 끝납니다."),
+    sections: [{ h: t("My part", "내 몫"), li: [
+      t("Ran the team's meetings from day two: agendas, recorded calls, minutes with owners and deadlines.", "둘째 날부터 회의 운영: 안건, 녹음, 담당·기한이 붙은 회의록."),
+      t("Pricing and the group plan, with rules against abuse; the numbers on slides 13–17.", "요금과 단체 요금제, 악용 방지 규칙. 덱 13–17장의 숫자.") ] }] },
+  { id: "db", no: "C-05", title: t("Elastic Care, parametric care insurance", "Elastic Care — 파라메트릭 간병보험"), date: t("Jun 2026", "2026.06"),
+    team: t("16th DB Insurance & Finance Contest, team IT-DA", "제16회 DB 보험금융공모전, 팀 잇다"), result: t("Entered (74-slide plan)", "참가(1차 기획안 74장)"),
+    summary: t("Detect the golden time of frailty with AI and pay out before care is needed, linked to a time-bank for mutual help.", "AI로 노쇠 골든타임을 감지해 간병이 필요해지기 전에 지급하고, 상호부조 타임뱅크와 연결하는 간병보험."),
+    sections: [{ h: t("My part", "내 몫"), p: t("Senior-friendly UI for the mock-ups (voice, zero-learning, character nudges), controls against moral hazard, and the deck design.", "목업용 시니어 UI(음성, 배우지 않아도 쓰는 설계, 캐릭터 넛지), 도덕적 해이 통제, 장표 디자인.") }],
+    shots: [im("db-1.jpg", "Cover", "표지"), im("db-2.jpg", "Part III divider", "3부 표지"), im("db-3.jpg", "Time-bank dashboard mock-up", "타임뱅크 대시보드 목업"), im("db-4.jpg", "Revenue model", "수익 모델")] },
+  { id: "hana-youth", no: "C-04", title: t("“Again, Hana”, AI inclusive-finance navigation", "다시, 하나 — AI 포용금융 내비게이션"), date: t("Mar – Apr 2026", "2026.03 – 04"),
+    team: t("Hana Youth Finance Talent Project, team of 5", "하나 청년 금융인재 양성 프로젝트, 5인 팀"), result: t("Entered", "참가"),
+    summary: t("Redesign the screen after a loan rejection: one-click non-financial data, the reasons for rejection, and products the customer can apply for right away.", "대출 거절 직후 화면을 다시 설계: 비금융 데이터 1클릭 제출, 거절 원인, 바로 신청할 수 있는 상품."),
+    sections: [{ h: t("My part", "내 몫"), p: t("Service design and the UI: the three-step post-rejection flow and a six-step credit ladder dashboard. I designed the whole deck myself.", "서비스 디자인과 화면: 거절 직후 3단 흐름과 6단계 신용 사다리 대시보드. 장표는 전부 제가 만들었습니다.") }],
+    shots: [im("hana-1.jpg", "Cover", "표지"), im("hana-2.jpg", "Problem definition", "문제 정의"), im("hana-3.jpg", "Day-0 UI after rejection", "거절 직후 화면"), im("hana-4.jpg", "Credit ladder roadmap", "신용 사다리")] },
+  { id: "aifrenz", no: "C-03", title: t("Poster: committee-style multi-agent valuation", "포스터: 위원회형 멀티에이전트 가치평가"), date: t("2026", "2026"),
+    team: t("5th AiFrenz conference, first author", "제5차 실용인공지능학회, 제1저자"), result: t("Poster presentation", "포스터 발표"),
+    summary: t("Abstract on evaluating deep-tech listed companies with a committee of LLM agents, and a metric (GAA) for whether evidence matches each agent's contribution.", "LLM 에이전트 위원회로 딥테크 상장기업을 평가하고, 근거와 기여도가 맞는지 보는 지표(GAA)를 설계·검증한 초록."),
+    sections: [{ h: t("Project", "프로젝트"), p: t("Built on AlphaProbe, the bootcamp team project listed under Selected work.", "대표 작업의 알파프로브(부트캠프 팀 프로젝트)를 바탕으로 썼습니다.") }] },
+  { id: "hanwha", no: "C-02", title: t("From pay-out to investment: healthcare incentive insurance", "보상을 넘어 투자로 — 헬스케어 인센티브 보험"), date: t("Dec 2025", "2025.12"),
+    team: t("Hanwha Life Future Talent Contest, team of 2", "한화생명 Future Talent Contest, 2인 팀"), result: t("Entered", "참가"),
+    summary: t("Turn protection insurance into a data-based health incentive model: a data lake, exercise recommendations, sensor-verified activity and a partner API.", "보장성 보험을 데이터 기반 건강 인센티브 모델로: 데이터 레이크, 맞춤 운동 추천, 센서로 인증하는 활동, 제휴사 API."),
+    sections: [{ h: t("My part", "내 몫"), p: t("Technology stack and risk framework (fairness audit, anonymisation, support for the digitally excluded), and the design of the whole deck.", "기술 스택과 리스크 관리(알고리즘 공정성 감사, 익명화, 디지털 소외계층 지원), 전체 장표 디자인.") }],
+    shots: [im("hanwha-1.jpg", "Key message", "핵심 메시지"), im("hanwha-2.jpg", "Solution structure", "해결 방안 구조"), im("hanwha-3.jpg", "Technology stack", "기술 스택")] },
+  { id: "hsbc", no: "C-01", title: t("NextMedi Plan"), date: t("Apr 2025", "2025.04"),
+    team: t("HSBC Life Innovation Competition 2025, team iSure", "HSBC Life Innovation Competition 2025, 팀 iSure"), result: t("Entered", "참가"),
+    summary: t("A retirement product for chronic-disease costs in Hong Kong, with a gamified app for health habits.", "홍콩 고령층 질환 치료비를 겨냥한 은퇴 보험 상품에, 건강 습관을 게임처럼 쌓게 하는 앱 전략을 붙였습니다."),
+    sections: [{ h: t("My part", "내 몫"), p: t("Gamification strategy, the colour palette and layout of the proposal, and sending the team's submission.", "게이미피케이션 전략, 제안서 색과 배치, 팀 제출.") }],
+    shots: [im("hsbc-1.jpg", "Proposal, page 1", "제안서 1쪽"), im("hsbc-2.jpg", "Proposal, page 2", "제안서 2쪽")] }
+];

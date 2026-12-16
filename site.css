@@ -190,6 +190,8 @@ html[lang=ko] .dsec h3{font-style:normal;font-family:var(--sans);font-weight:600
   .rd{grid-column:1}
   .rm span{display:block;margin:2px 0 0}
   .rg{grid-column:2;grid-row:1/3;align-self:center}
+  .row.crow{grid-template-columns:1fr}
+  .crow .cr{align-items:flex-start;text-align:left;flex-direction:row;gap:10px}
   .skills{grid-template-columns:1fr}
   .wlist:hover .wrow:hover{padding-left:0}
 }
@@ -230,3 +232,13 @@ html[lang=ko] .post th{font-family:var(--sans);font-size:12px;letter-spacing:0;t
 .post .pfoot a{border:0;color:var(--ink2)}
 @media (max-width:640px){.post table{font-size:13px}}
 .rows a.row{text-decoration:none}
+
+/* contests */
+.row.crow{grid-template-columns:minmax(130px,.55fr) minmax(0,2fr) minmax(120px,auto)}
+.crow .cr{font-size:13px;color:var(--ink2);text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.crow .cr i{font:400 11px/1.4 var(--mono);font-style:normal;color:var(--acc)}
+.shots{display:grid;grid-template-columns:1fr;gap:20px;margin:28px 0 8px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.shots figcaption{font:400 12px/1.5 var(--mono);color:var(--mute);margin-top:6px}
+html[lang=ko] .shots figcaption{font-family:var(--sans)}
