@@ -236,6 +236,7 @@ html[lang=ko] .post th{font-family:var(--sans);font-size:12px;letter-spacing:0;t
 /* contests */
 .row.crow{grid-template-columns:minmax(130px,.55fr) minmax(0,2fr) minmax(120px,auto)}
 .crow .cr{font-size:13px;color:var(--ink2);text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.crow .aw{font-style:normal;color:var(--acc);font-size:13px}
 .crow .cr i{font:400 11px/1.4 var(--mono);font-style:normal;color:var(--acc)}
 .shots{display:grid;grid-template-columns:1fr;gap:20px;margin:28px 0 8px}
 .shots figure{margin:0}

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=8">
   <script>
     try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
   </script>
@@ -28,7 +28,7 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="doc-title"></div>
 
-  <script src="data.js?v=10"></script>
+  <script src="data.js?v=11"></script>
   <script>
   {
     const root = document.documentElement;
@@ -87,11 +87,22 @@
       ["wiki", t("Internship", "인턴십"), t("Rules enforced in code", "코드로 강제한 규칙")]
     ];
     const MORE = ["zepeto", "jungo", "backtest", "airbnb"];
-    // Contests, newest first: id, result (results for new entries live in data.js)
-    const CONT = [["langchain"], ["bemyagent"], ["kwater"], ["hana-sec"],
-      ["aurora", t("Top 10% of 2,916", "2,916명 중 상위 10%")], ["bloomberg", t("8th in Hong Kong", "홍콩 8위")],
-      ["cathay"], ["breathin", t("Submitted", "제출")], ["mirae", t("Submitted", "제출")],
-      ["db"], ["hana-youth"], ["aifrenz"], ["hanwha"], ["hsbc"]];
+    // Contests, newest first: id, my role, award (only when there was one)
+    const CONT = [
+      ["langchain", t("Planning, agent design", "기획, 에이전트 설계")],
+      ["bemyagent", t("Planning, user interviews, rule design", "기획, 사용자 인터뷰, 규칙 설계")],
+      ["kwater", t("Model experiments and training", "모델 실험·학습")],
+      ["hana-sec", t("Planning, proposal", "기획, 기획서")],
+      ["aurora", t("Design rules, verification", "설계 규칙, 검증"), t("Top 10% of 2,916", "2,916명 중 상위 10%")],
+      ["bloomberg", t("Team tool, tech sector", "팀 도구 개발, 기술 섹터"), t("8th in Hong Kong", "홍콩 8위")],
+      ["cathay", t("Meetings, pricing model, business-value slides", "회의 운영, 가격 모델, 사업성 장표")],
+      ["breathin", t("Service planning, QA, deployment", "서비스 기획, QA, 배포")],
+      ["mirae", t("PM, planning, data layer", "PM, 기획, 데이터 계층 개발")],
+      ["db", t("UI/UX mock-ups, risk controls, deck design", "UI/UX 목업, 리스크 통제, 장표 디자인")],
+      ["hana-youth", t("Service design, deck design", "서비스 디자인, 장표 디자인")],
+      ["aifrenz", t("First author, paper and poster", "제1저자, 논문·포스터")],
+      ["hanwha", t("Tech stack, risk framework, deck design", "기술 스택, 리스크 관리, 장표 디자인")],
+      ["hsbc", t("Gamification strategy, design", "게이미피케이션 전략, 디자인")]];
     const contIds = CONT.map(c => c[0]);
     // Writing: [href, date, title, one line]
     const POSTS = [
@@ -159,12 +170,12 @@
       </button></li>`;
     }
 
-    function crow([id, res]) {
-      const f = byId(id).f, r = res || f.result, n = f.shots ? f.shots.length : 0;
+    function crow([id, role, award]) {
+      const f = byId(id).f, n = f.shots ? f.shots.length : 0;
       return `<li class="rv"><button type="button" class="row crow" data-open="${id}">
         <span class="rd">${tx(f.date)}</span>
         <span class="rm"><b>${tx(f.title)}</b><span>${tx(f.team)}</span></span>
-        <span class="cr">${tx(r)}${n ? `<i>${L() === "ko" ? `장표 ${n}` : `${n} slides`}</i>` : ""}</span>
+        <span class="cr">${award ? `<em class="aw">${tx(award)}</em>` : ""}${tx(role)}${n ? `<i>${L() === "ko" ? `장표 ${n}` : `${n} slides`}</i>` : ""}</span>
       </button></li>`;
     }
 
