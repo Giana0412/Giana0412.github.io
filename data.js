@@ -214,9 +214,9 @@ window.ROUTE = [
   {
     id: "manulife", lane: "hk", next: true, city: t("Manulife", "Manulife"), when: t("Jan – Jul 2027", "2027.01 – 07"),
     place: t("Next stop · Hong Kong", "다음 정거장 · 홍콩"),
-    intro: t("Co-op in the Tech Placement Program, Digital Platforms. Then graduation in December 2027.", "Tech Placement Program Co-op, Digital Platforms. 이후 2027년 12월 졸업."),
+    intro: t("Co-op in the Tech Placement Program, Digital Platforms. Then graduation in December 2027.", "Tech Placement Program 인턴(Co-op), Digital Platforms. 이후 2027년 12월 졸업."),
     files: [
-      { id: "manulife-coop", no: "N-01", title: t("Manulife Co-op", "Manulife 코업"), date: t("Jan – Jul 2027", "2027.01 – 07"),
+      { id: "manulife-coop", no: "N-01", title: t("Manulife Co-op", "Manulife 인턴"), date: t("Jan – Jul 2027", "2027.01 – 07"),
         team: t("Tech Placement Program · Digital Platforms", "Tech Placement Program · Digital Platforms"),
         summary: t("Six months in Hong Kong, starting 11 January 2027.", "2027년 1월 11일부터 홍콩에서 6개월.") }
     ]
