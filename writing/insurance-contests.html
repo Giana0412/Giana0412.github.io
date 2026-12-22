@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Three insurance contests · Gyuhyeong Kim</title>
+  <meta name="description" content="Three insurance product contests between 2025 and 2026. None won. Each time my part was working out how the product could be abused, and checking the numbers.">
+  <meta name="theme-color" content="#f3f0e8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../site.css?v=6">
+  <script>
+    try { var s = localStorage.getItem("lang"); if (s === "ko" || s === "en") document.documentElement.lang = s; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../#writing"><span class="L-en">Gyuhyeong Kim</span><span class="L-ko">김규형</span></a>
+    <nav class="nav" aria-label="Back"><a href="../#writing"><span class="L-en">← All work</span><span class="L-ko">← 전체 작업</span></a></nav>
+    <button class="lang" id="lang-toggle" type="button"></button>
+  </header>
+
+  <main class="post">
+    <article class="L-en" lang="en">
+      <p class="pmeta">Retrospective · 22 Dec 2026 · Insurance contests</p>
+      <h1>Three insurance contests, and the job I kept taking</h1>
+      <p class="pdek">How will this be abused, and does the number hold up?</p>
+<p>Between spring 2025 and summer 2026 I entered three insurance product contests. None of them won. Reading them again, my part was the same each time: not designing the reward, but working out where it would leak, and whether the numbers behind it were right.</p>
+<h2>HSBC Life, April 2025: a number I found too late</h2>
+<p>We proposed NextMedi Plan, a retirement product for chronic-disease costs in Hong Kong. I did the gamified health-habit app and the design of the proposal.</p>
+<p>Months later I noticed a line in our financial table that didn't add up. Premium income was HKD 6 billion, but the investment line started from 600 million and still ended at 9.6 billion. Our HKD 4.5 billion profit sat on that line. Nobody re-ran the formula before we submitted. Since then I keep the formula next to every number I put on a slide.</p>
+<h2>Hanwha Life, December 2025: fairness before rewards</h2>
+<p>The idea was to turn protection insurance into a model that rewards health management: a data lake, exercise recommendations, sensor-verified activity and a partner API. In a team of two I did the technology stack, the risk framework and the deck.</p>
+<p>Rewarding verified exercise is easy to draw. The harder part went into the risk framework: an algorithmic fairness audit for the recommendation model, anonymisation and pseudonymisation rules for health data, and support for customers who don't use smartphones.</p>
+<h2>DB Insurance, June 2026: you can shake a phone to add steps</h2>
+<p>A parametric care product that detects early frailty with AI and pays before care is needed. I did the senior-friendly mock-ups and the controls against moral hazard.</p>
+<p>Money paid early tends to go elsewhere, so we added three layers:</p>
+<ol><li><strong>Data.</strong> Step counts are checked against heart-rate, sleep and prescription records, so shaking a phone doesn't count.</li><li><strong>Payment.</strong> Payouts come as care-only vouchers instead of cash.</li><li><strong>Time.</strong> Hours in the neighbourhood time-bank are held in escrow and can't be sold or cashed out.</li></ol>
+<p>The deck said this would push moral hazard "towards 0%". That was too strong. You can reduce it; you can't remove it.</p>
+<h2>What stayed</h2>
+<p>When I add a reward to an insurance product, I write down how it leaks on the same day, and I keep the formula next to the number. Both carried into my later AI work: an incentive-approval tool that discards AI text citing numbers the calculation engine didn't produce, and an assistant that computes gift amounts and phishing-link checks with rules instead of a model.</p>
+<p>From January 2027 I'll work on a real insurance platform, at Manulife Digital Platforms.</p>
+    </article>
+    <article class="L-ko" lang="ko">
+      <p class="pmeta">회고 · 2026.12.22 · 보험 공모전</p>
+      <h1>보험 공모전 세 번, 매번 맡은 일</h1>
+      <p class="pdek">이걸 어떻게 악용할까, 그리고 이 숫자는 맞나</p>
+<p>2025년 봄부터 2026년 여름까지 보험 상품 공모전에 세 번 나갔다. 셋 다 상은 받지 못했다. 다시 읽어 보니 내가 맡은 일에는 공통점이 있었다. 보상을 설계하는 쪽이 아니라, 그 보상이 어디로 새는지 막고 그 뒤의 숫자가 맞는지 보는 쪽이었다.</p>
+<h2>HSBC Life, 2025년 4월: 틀린 숫자를 나중에 찾았다</h2>
+<p>홍콩 고령층의 질환 치료비에 대비하는 은퇴 보험 NextMedi Plan을 제안했다. 나는 건강 습관을 게임처럼 쌓게 하는 앱 전략과 제안서 디자인을 맡았다.</p>
+<p>몇 달 뒤 다시 보니 재무표에 계산이 맞지 않는 줄이 있었다. 총 보험료 수입은 60억 홍콩달러인데, 운용 수익 계산은 6억에서 시작했고 결과는 96억으로 적혀 있었다. 순이익 45억 홍콩달러가 그 줄 위에 서 있었다. 제출 전에 아무도 계산식을 다시 돌리지 않았다. 그 뒤로는 장표에 넣는 숫자마다 계산식을 같이 남긴다.</p>
+<h2>한화생명, 2025년 12월: 보상보다 공정성을 먼저 적었다</h2>
+<p>보장성 보험을 건강 관리에 보상하는 모델로 바꾸는 제안이었다. 데이터 통합, 맞춤 운동 추천, 센서로 확인하는 활동 인증, 제휴사 연동을 설계했다. 2인 팀에서 기술 구조와 리스크 관리, 장표를 맡았다.</p>
+<p>운동을 인증하면 보상을 주는 구조는 금방 그릴 수 있다. 어려운 건 그다음이다. 추천 모델이 특정 집단에 불리하지 않은지 보는 알고리즘 공정성 점검, 건강 데이터를 익명화·가명화하는 규칙, 스마트폰이 익숙하지 않은 가입자를 위한 지원을 리스크 관리 틀에 넣었다.</p>
+<h2>DB손해보험, 2026년 6월: 걸음 수는 흔들면 올라간다</h2>
+<p>노쇠 신호를 AI로 일찍 감지해 간병이 필요해지기 전에 보험금을 주는 파라메트릭 간병보험이었다. 나는 어르신용 화면 목업과 악용 방지 장치를 맡았다.</p>
+<p>미리 주는 보험금은 엉뚱한 데 쓰이기 쉽다. 그래서 세 겹으로 막았다.</p>
+<ol><li><strong>데이터.</strong> 휴대폰을 흔들어 올린 걸음 수는 심박·수면·처방 기록과 대조해 걸러 낸다.</li><li><strong>결제.</strong> 현금 대신 간병·예방에만 쓰는 바우처로 준다.</li><li><strong>시간.</strong> 이웃끼리 돕는 타임뱅크 시간은 에스크로에 두고 양도·현금화를 막는다.</li></ol>
+<p>당시 장표에는 이 장치가 도덕적 해이를 "0%에 수렴"시킨다고 썼다. 지금 보면 지나친 말이다. 줄일 수는 있어도 없앨 수는 없다.</p>
+<h2>남은 것</h2>
+<p>보험에 보상 장치를 붙이면, 같은 날 그 보상이 새는 길도 같이 적는다. 장표의 숫자는 계산식과 함께 둔다. 이 두 가지는 이후 AI 작업에도 그대로 이어졌다. 판매장려금 지급 승인 도구에서는 계산 엔진이 내지 않은 숫자를 쓴 AI 문안을 버리게 했고, 경조사 비서에서는 금액과 사칭 링크 판단을 LLM이 아닌 규칙으로 계산했다.</p>
+<p>2027년 1월부터는 Manulife Digital Platforms에서 실제 보험 플랫폼을 처음 다룬다.</p>
+    </article>
+    <p class="pfoot"><a href="../#contests"><span class="L-en">The contest decks ↑</span><span class="L-ko">공모전 장표 보기 ↑</span></a><a href="../#writing"><span class="L-en">Back to the portfolio ↑</span><span class="L-ko">포트폴리오로 ↑</span></a></p>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, b = document.getElementById("lang-toggle");
+      function set() {
+        var ko = root.lang === "ko";
+        b.textContent = ko ? "EN" : "KR";
+        b.setAttribute("aria-label", ko ? "View in English" : "한국어로 보기");
+        document.title = ko ? "보험 공모전 세 번 · 김규형" : "Three insurance contests · Gyuhyeong Kim";
+      }
+      b.addEventListener("click", function () {
+        root.lang = root.lang === "ko" ? "en" : "ko";
+        try { localStorage.setItem("lang", root.lang); } catch (e) {}
+        set();
+      });
+      set();
+    })();
+  </script>
+</body>
+</html>

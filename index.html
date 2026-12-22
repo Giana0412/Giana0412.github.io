@@ -47,8 +47,8 @@
       hiTail: t(", I'm Giana.", ", 김규형입니다."),
       head: t("I turn repetitive work into AI agents and automation, <em>and make sure every number can be checked.</em>",
               "반복 업무를 AI 에이전트와 자동화로 줄이는 일을 해 왔습니다. <em>결과에 나오는 숫자는 근거를 함께 남깁니다.</em>"),
-      sub: t("Information Systems at HKUST, graduating 2027. Mostly finance and operations. I usually join as the planner and end up wiring, testing and shipping the thing.",
-             "HKUST에서 정보시스템을 전공하고 있고 2027년 12월에 졸업합니다. 주로 금융과 운영 쪽 일을 했습니다. 팀에서는 대개 기획을 맡았고, 개발·테스트·배포까지 이어서 한 경우가 많습니다."),
+      sub: t("Information Systems at HKUST, graduating 2027. Mostly finance, insurance and operations. I usually join as the planner and end up wiring, testing and shipping the thing.",
+             "HKUST에서 정보시스템을 전공하고 있고 2027년 12월에 졸업합니다. 주로 금융·보험과 운영 쪽 일을 했습니다. 팀에서는 대개 기획을 맡았고, 개발·테스트·배포까지 이어서 한 경우가 많습니다."),
       now: t("Now", "지금"), nowV: t("Incoming Co-op, Manulife Digital Platforms — Jan 2027", "Manulife Digital Platforms 인턴 예정 — 2027년 1월"),
       local: t("Hong Kong", "홍콩"),
       workH: t("Selected work", "대표 작업"),
@@ -106,6 +106,8 @@
     const contIds = CONT.map(c => c[0]);
     // Writing: [href, date, title, one line]
     const POSTS = [
+      ["writing/insurance-contests.html", t("Dec 2026", "2026.12"), t("Three insurance contests, and the job I kept taking", "보험 공모전 세 번, 매번 맡은 일"),
+       t("None won. Each time my part was how the product could be abused, and whether its numbers held up.", "셋 다 상은 받지 못했습니다. 매번 제 몫은 상품이 어떻게 악용될지 막고, 숫자가 맞는지 보는 일이었습니다."),],
       ["writing/ai-deck-measure.html", t("Dec 2026", "2026.12"), t("AI decks and human decks, measured", "AI 장표 109개와 사람 장표 856개를 재 봤다"),
        t("Before building a fixer for AI tells in Korean slides, I counted. My first rules flagged too many human decks.", "장표의 AI 티를 고치는 도구를 만들기 전에 먼저 셌습니다. 처음 세운 기준은 사람 장표를 너무 많이 AI로 찍었습니다."),],
       ["writing/oao-internship.html", t("Nov 2026", "2026.11"), t("Four months at OAO", "OAO에서의 넉 달"),
